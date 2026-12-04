@@ -22,7 +22,7 @@ export const projects = [
       },
       {
         label: 'Dashboard',
-        text: 'The screen shows upcoming calendar events, to-dos pulled from Notion, the cover of the album I'm playing, pulled from the Spotify API, and weekly gym and reading habit trackers.',
+        text: 'The screen shows upcoming calendar events, to-dos pulled from Notion, the cover of the album I’m playing, pulled from the Spotify API, and weekly gym and reading habit trackers.',
       },
       {
         label: 'Voice Agent',
