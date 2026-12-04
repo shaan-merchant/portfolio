@@ -1,0 +1,82 @@
+---
+import { skillGroups } from '../data/skills.js';
+import { projects } from '../data/projects.js';
+
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Slugs of projects that use a skill: a tag match (any case), or the word in the write up.
+function projectsFor(skill) {
+  const terms = skill.match ?? [skill.name];
+  return projects
+    .filter((p) => {
+      const tags = (p.tags ?? []).map((t) => t.toLowerCase());
+      if (terms.some((t) => tags.includes(t.toLowerCase()))) return true;
+      const text = [p.summary, ...(p.sections ?? []).map((s) => s.text)].join(' ');
+      return terms.some((t) => new RegExp(`(^|[^\\w])${esc(t)}(?![\\w+])`).test(text));
+    })
+    .map((p) => p.slug);
+}
+
+const groups = skillGroups.map((g) => ({
+  ...g,
+  skills: g.skills.map((s) => ({ ...s, slugs: projectsFor(s) })),
+}));
+---
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <p class="skills-hint">Click a highlighted skill to see the projects that use it.</p>
+  <div class="skills">
+    {groups.map((g) => (
+      <div class="skill-group">
+        <h3><span class="ref">{g.ref}</span>{g.name}</h3>
+        <ul>
+          {g.skills.map((s) => (
+            <li>
+              {s.slugs.length ? (
+                <button
+                  type="button"
+                  class="chip"
+                  data-skill={s.name}
+                  data-projects={s.slugs.join(' ')}
+                  aria-pressed="false"
+                  title={`${s.slugs.length} project${s.slugs.length > 1 ? 's' : ''}`}
+                >
+                  {s.name}<span class="count">{s.slugs.length}</span>
+                </button>
+              ) : (
+                <span class="chip plain">{s.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('#skills .chip[data-projects]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#projects .card[data-slug]')];
+  const status = document.querySelector<HTMLElement>('#projects .filter-status');
+
+  function apply(chip: HTMLButtonElement | null) {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    const keep = chip ? new Set(chip.dataset.projects!.split(' ')) : null;
+    cards.forEach((card) => (card.hidden = !!keep && !keep.has(card.dataset.slug!)));
+    if (!status) return;
+    status.hidden = !chip;
+    if (chip) {
+      const n = keep!.size;
+      status.querySelector('.label')!.textContent = `${n} project${n > 1 ? 's' : ''} using ${chip.dataset.skill}`;
+    }
+  }
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const on = chip.getAttribute('aria-pressed') === 'true';
+      apply(on ? null : chip);
+      if (!on) document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+    }),
+  );
+  status?.querySelector('button')?.addEventListener('click', () => apply(null));
+</script>

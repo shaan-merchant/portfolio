@@ -1,7 +1,7 @@
 ---
 const { project } = Astro.props;
 ---
-<a class="card" href={`/projects/${project.slug}`}>
+<a class="card" data-slug={project.slug} href={`/projects/${project.slug}`}>
   <div class="thumb"><img src={project.card} alt={project.title} loading="lazy" /></div>
   <span class="org">{project.org}{project.nda && <span class="nda-badge">NDA</span>}</span>
   <h3>{project.title}</h3>

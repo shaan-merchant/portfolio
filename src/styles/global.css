@@ -416,3 +416,89 @@ footer {
   color: var(--muted);
 }
 footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* Skills: one "component" per group, chips filter the Projects grid */
+.skills-hint { color: var(--muted); font-size: 0.85rem; margin: -8px 0 24px; }
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+.skill-group {
+  position: relative;
+  padding: 18px 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+/* pin 1 dot, like an IC outline */
+.skill-group::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c98a4b;
+}
+.skill-group h3 {
+  font-family: var(--font);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.skill-group h3 .ref { color: var(--muted); margin-right: 10px; }
+.skill-group ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
+}
+button.chip { cursor: pointer; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); transition: background 0.15s, color 0.15s, border-color 0.15s; }
+button.chip:hover { border-color: var(--accent); }
+button.chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.chip .count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+button.chip[aria-pressed='true'] .count { background: var(--bg); }
+.chip.plain { color: var(--muted); }
+
+.filter-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: -4px 0 24px;
+  font-size: 0.85rem;
+}
+.filter-status[hidden] { display: none; }
+.filter-status .label { color: var(--accent); font-weight: 700; }
+.filter-status button {
+  font: inherit;
+  font-size: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 12px;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
+.filter-status button:hover { border-color: var(--fg); }
+.card[hidden] { display: none; }
