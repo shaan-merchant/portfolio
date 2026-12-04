@@ -77,5 +77,5 @@
   <path d="M470 353H420V312H370" fill="none" stroke="#eef1f8" stroke-width="2.2" stroke-dasharray="6 5" opacity=".7"/>
   <circle cx="420" cy="182" r="4.5" fill="#c98a4b"/>
   <circle cx="420" cy="312" r="4.5" fill="#c98a4b"/>
-  <text x="400" y="464" text-anchor="middle" font-family="monospace" font-size="20" letter-spacing="5" fill="#eef1f8" opacity="0.7">E-PAPER ASSISTANT · CLAUDE API</text>
+  <text x="400" y="464" text-anchor="middle" font-family="monospace" font-size="20" letter-spacing="5" fill="#eef1f8" opacity="0.7">E-PAPER ASSISTANT · VOICE AGENT</text>
 </svg>

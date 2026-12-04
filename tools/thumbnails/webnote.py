@@ -63,7 +63,7 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
   <rect width="800" height="500" fill="url(#g)"/>
   <g fill="{hole}" stroke="{cu}" stroke-width="5"><circle cx="28" cy="28" r="9"/><circle cx="772" cy="28" r="9"/><circle cx="28" cy="472" r="9"/><circle cx="772" cy="472" r="9"/></g>
 {chr(10).join('  '+x for x in o)}
-  <text x="400" y="464" text-anchor="middle" font-family="monospace" font-size="20" letter-spacing="5" fill="{silk}" opacity="0.7">E-PAPER ASSISTANT · CLAUDE API</text>
+  <text x="400" y="464" text-anchor="middle" font-family="monospace" font-size="20" letter-spacing="5" fill="{silk}" opacity="0.7">E-PAPER ASSISTANT · VOICE AGENT</text>
 </svg>
 '''
 open(sys.argv[1],'w').write(svg)
