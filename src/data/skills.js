@@ -34,6 +34,7 @@ export const skillGroups = [
     name: 'Embedded & Protocols',
     skills: [
       { name: 'NVIDIA Jetson', match: ['NVIDIA Jetson', 'Jetson Nano', 'Jetson'] },
+      { name: 'ESP32', match: ['ESP32-S3', 'ESP32'] },
       { name: 'Raspberry Pi' },
       { name: 'STM32' },
       { name: 'Arduino' },
@@ -57,6 +58,7 @@ export const skillGroups = [
       { name: 'OpenCV' },
       { name: 'Pandas' },
       { name: 'Git' },
+      { name: 'Claude API' },
       { name: 'Claude Code' },
       { name: 'GitHub Copilot' },
     ],

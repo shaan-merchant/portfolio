@@ -3,6 +3,39 @@
 
 export const projects = [
   {
+    slug: 'webnote',
+    title: 'Webnote E-Paper Assistant',
+    org: 'Personal Project',
+    summary:
+      'ESP32-S3 e-paper desk assistant that shows my calendar, Notion to-dos, Spotify album art, and gym and reading habits, with a hold to talk voice agent powered by the Claude API.',
+    card: '/images/webnote-card.svg',
+    timeline: 'Dec 2026 · In development',
+    tags: ['ESP32-S3', 'C++', 'E-Paper', 'I2S Audio', 'Deep Sleep', 'Python', 'Claude API', 'Agentic AI', 'Whisper', 'Piper TTS', 'Notion API', 'Spotify API', 'Claude Code'],
+    sections: [
+      {
+        label: 'Problem',
+        text: 'I wanted one glanceable screen on my desk for my day, instead of opening separate apps for my calendar, to-dos, music, and habits, and a way to ask it questions hands free.',
+      },
+      {
+        label: 'Hardware & Firmware',
+        text: 'Built on an ESP32-S3 board with a 1.54 inch e-paper display. Wrote the C++ firmware with Claude Code, using GxEPD2 to draw the dashboard, ArduinoJson to parse server data, the ES8311 audio codec over I2S for the microphone and speaker, and deep sleep to save battery between refreshes.',
+      },
+      {
+        label: 'Dashboard',
+        text: 'The screen shows upcoming calendar events, to-dos pulled from Notion, the current Spotify album cover converted to black and white for e-paper, and weekly gym and reading habit trackers.',
+      },
+      {
+        label: 'Voice Agent',
+        text: 'Holding the BOOT button records a voice question and sends it to a Python server. Whisper turns it into text, then the Claude API uses tools to look up my to-dos and calendar and writes both the on-screen answer and a short spoken reply. Piper turns that reply into speech, and the board draws the answer and plays the audio.',
+      },
+      {
+        label: 'Next Steps',
+        text: 'Fix slow first connections after the board sits idle with a Wi-Fi keep-alive, and move the server to the cloud so the device works without my laptop.',
+      },
+    ],
+    media: [],
+  },
+  {
     slug: 'drone-sensor-payload',
     title: 'Drone Sensor Payload',
     org: 'Iwa Robotics',
