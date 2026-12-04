@@ -35,6 +35,9 @@ export const projects = [
     ],
     media: [
       { type: 'video', src: '/videos/webnote-demo.mp4', poster: '/videos/webnote-demo.jpg', caption: 'Waking from the Spider-Man sleep screen to the dashboard' },
+      { type: 'image', src: '/images/webnote-calendar.jpg', caption: 'Weekly calendar view' },
+      { type: 'image', src: '/images/webnote-todos.jpg', caption: 'To-dos pulled from Notion' },
+      { type: 'image', src: '/images/webnote-gym.jpg', caption: 'Monthly gym habit tracker' },
     ],
   },
   {
