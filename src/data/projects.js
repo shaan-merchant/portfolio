@@ -78,10 +78,10 @@ export const projects = [
     nda: true,
     ndaNote: 'Parts of this project are under NDA, so no photos or specifics beyond this overview are shared. Happy to discuss what I can in an interview.',
     summary:
-      'Brought ESCs, GPS, and sensor payloads onto CAN and designed a 15-port CAN splitter PCB, enabling motor health monitoring, RPM telemetry, and diagnostics.',
+      'Brought ESCs, GPS, and sensor payloads onto CAN and designed a 15-port CAN splitter PCB, enabling motor health monitoring, RPM telemetry, diagnostics, and automated agentic craft checks.',
     card: '/images/can-card.svg',
     timeline: 'Fall 2026',
-    tags: ['CAN', 'PCB Design', 'Autodesk Fusion', 'ESCs', 'Telemetry', 'Diagnostics', 'Crimping', 'Soldering'],
+    tags: ['CAN', 'PCB Design', 'Autodesk Fusion', 'ESCs', 'Telemetry', 'Diagnostics', 'Crimping', 'Soldering', 'Dashboard', 'Agentic AI'],
     sections: [
       {
         label: 'Problem',
@@ -89,11 +89,11 @@ export const projects = [
       },
       {
         label: 'Approach',
-        text: 'Configured the CAN protocol on the ESCs, GPS, and sensor payloads to bring them onto a shared bus. Designed a 15-port CAN splitter PCB in Autodesk Fusion to broaden communication across the GPS, motors, and sensors, and built the harnesses through crimping, connector fabrication, and soldering.',
+        text: 'Configured the CAN protocol on the ESCs, GPS, and sensor payloads to bring them onto a shared bus. Designed a 15-port CAN splitter PCB in Autodesk Fusion to broaden communication across the GPS, motors, and sensors, and built the harnesses through crimping, connector fabrication, and soldering. Developed a dashboard on the live response portal that runs automated agentic craft checks from the CAN telemetry.',
       },
       {
         label: 'Result',
-        text: 'Reduced signal noise and enabled motor health monitoring, RPM telemetry, and diagnostics on our aircraft.',
+        text: 'Reduced signal noise and enabled motor health monitoring, RPM telemetry, and diagnostics on our aircraft, with automated agentic craft checks on the live response portal.',
       },
     ],
     media: [],
