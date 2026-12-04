@@ -33,11 +33,18 @@ export const projects = [
         text: 'Fix slow first connections after the board sits idle with a Wi-Fi keep-alive, and move the server to the cloud so the device works without my laptop.',
       },
     ],
+    viewer: {
+      title: 'Click through the screens',
+      screens: [
+        { label: 'Sleep', src: '/images/webnote-sleep.jpg', caption: 'Spider-Man sleep screen' },
+        { label: 'Today', src: '/images/webnote-dashboard.jpg', caption: 'Today: time, battery, current event and what’s next' },
+        { label: 'Week', src: '/images/webnote-calendar.jpg', caption: 'Weekly calendar view' },
+        { label: 'To-dos', src: '/images/webnote-todos.jpg', caption: 'To-dos pulled from Notion' },
+        { label: 'Gym', src: '/images/webnote-gym.jpg', caption: 'Monthly gym habit tracker' },
+      ],
+    },
     media: [
       { type: 'video', src: '/videos/webnote-demo.mp4', poster: '/videos/webnote-demo.jpg', caption: 'Waking from the Spider-Man sleep screen to the dashboard' },
-      { type: 'image', src: '/images/webnote-calendar.jpg', caption: 'Weekly calendar view' },
-      { type: 'image', src: '/images/webnote-todos.jpg', caption: 'To-dos pulled from Notion' },
-      { type: 'image', src: '/images/webnote-gym.jpg', caption: 'Monthly gym habit tracker' },
     ],
   },
   {

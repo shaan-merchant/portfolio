@@ -502,3 +502,57 @@ button.chip[aria-pressed='true'] .count { background: var(--bg); }
 }
 .filter-status button:hover { border-color: var(--fg); }
 .card[hidden] { display: none; }
+
+/* Device viewer: click through screen photos with an e-paper refresh flash */
+.viewer { max-width: 620px; margin: 8px auto 0; padding: 0 0 24px; text-align: center; }
+.viewer h2 {
+  font-family: var(--font);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.viewer-stage {
+  position: relative;
+  aspect-ratio: 1280 / 1054;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+}
+.viewer-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.viewer-stage img.on { opacity: 1; }
+.viewer-flash { position: absolute; opacity: 0; pointer-events: none; border-radius: 2px; }
+.viewer-flash.go { animation: epaper 0.5s steps(1) forwards; }
+@keyframes epaper {
+  0% { opacity: 1; background: #111; }
+  18% { opacity: 1; background: #f2f2ee; }
+  36% { opacity: 1; background: #111; }
+  54% { opacity: 1; background: #f2f2ee; }
+  72%, 100% { opacity: 0; }
+}
+.viewer-caption { font-size: 0.85rem; color: var(--muted); margin: 10px 0 14px; min-height: 1.5em; }
+.viewer-controls { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.viewer-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.viewer-tabs button, .viewer-btn {
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.viewer-btn { width: 38px; height: 38px; padding: 0; border-radius: 50%; border-color: var(--fg); font-size: 0.7rem; }
+.viewer-tabs button:hover, .viewer-btn:hover { border-color: var(--accent); }
+.viewer-tabs button[aria-selected='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); }

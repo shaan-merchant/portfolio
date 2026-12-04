@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { projects } from '../../data/projects.js';
+import DeviceViewer from '../../components/DeviceViewer.astro';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -40,6 +41,8 @@ const { project } = Astro.props;
         </div>
       )}
     </article>
+
+    {project.viewer && <DeviceViewer viewer={project.viewer} />}
 
     {project.media.length > 0 && (
       <div class="media">
