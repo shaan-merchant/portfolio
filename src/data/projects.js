@@ -7,14 +7,14 @@ export const projects = [
     title: 'Webnote E-Paper Assistant',
     org: 'Personal Project',
     summary:
-      'ESP32-S3 e-paper desk assistant that shows my calendar, Notion to-dos, Spotify album art, and gym and reading habits, with a hold to talk voice agent powered by the Claude API.',
+      'Spider-Man inspired ESP32-S3 e-paper desk assistant that shows my calendar, Notion to-dos, Spotify album art, and gym and reading habits, with a hold to talk voice agent powered by the Claude API.',
     card: '/images/webnote-card.svg',
     timeline: 'Dec 2026 · In development',
     tags: ['ESP32-S3', 'C++', 'E-Paper', 'I2S Audio', 'Deep Sleep', 'Python', 'Claude API', 'Agentic AI', 'Whisper', 'Piper TTS', 'Notion API', 'Spotify API', 'Claude Code'],
     sections: [
       {
         label: 'Problem',
-        text: 'I wanted one glanceable screen on my desk for my day, instead of opening separate apps for my calendar, to-dos, music, and habits, and a way to ask it questions hands free.',
+        text: 'I wanted one glanceable screen on my desk for my day, instead of opening separate apps for my calendar, to-dos, music, and habits, and a way to ask it questions hands free. The design is inspired by my favorite comic book character, Spider-Man, with a comic panel sleep screen and web and spider icons on the dashboard.',
       },
       {
         label: 'Hardware & Firmware',
@@ -33,7 +33,9 @@ export const projects = [
         text: 'Fix slow first connections after the board sits idle with a Wi-Fi keep-alive, and move the server to the cloud so the device works without my laptop.',
       },
     ],
-    media: [],
+    media: [
+      { type: 'video', src: '/videos/webnote-demo.mp4', poster: '/videos/webnote-demo.jpg', caption: 'Waking from the Spider-Man sleep screen to the dashboard' },
+    ],
   },
   {
     slug: 'drone-sensor-payload',
