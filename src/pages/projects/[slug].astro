@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { projects } from '../../data/projects.js';
-import DeviceViewer from '../../components/DeviceViewer.astro';
+import WebnoteMock from '../../components/WebnoteMock.astro';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -42,8 +42,6 @@ const { project } = Astro.props;
       )}
     </article>
 
-    {project.viewer && <DeviceViewer viewer={project.viewer} />}
-
     {project.media.length > 0 && (
       <div class="media">
         {project.media.map((m) => (
@@ -56,5 +54,7 @@ const { project } = Astro.props;
         ))}
       </div>
     )}
+
+    {project.mockup === 'webnote' && <WebnoteMock />}
   </div>
 </Base>

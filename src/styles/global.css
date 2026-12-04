@@ -503,56 +503,89 @@ button.chip[aria-pressed='true'] .count { background: var(--bg); }
 .filter-status button:hover { border-color: var(--fg); }
 .card[hidden] { display: none; }
 
-/* Device viewer: click through screen photos with an e-paper refresh flash */
-.viewer { max-width: 620px; margin: 8px auto 0; padding: 0 0 24px; text-align: center; }
-.viewer h2 {
-  font-family: var(--font);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin-bottom: 14px;
-}
-.viewer-stage {
+
+/* Webnote "Try it out": virtual device, button on top cycles the e-paper screens */
+.mock { text-align: center; padding: 8px 0 96px; }
+.mock h2 { font-size: 1.6rem; text-transform: uppercase; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
+.mock-hint { color: var(--muted); font-size: 0.85rem; margin: 14px auto 36px; max-width: 520px; }
+.mock-device { position: relative; width: 300px; margin: 0 auto; padding-top: 14px; }
+.mock-case {
   position: relative;
-  aspect-ratio: 1280 / 1054;
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--card);
+  padding: 44px 40px 92px;
+  border-radius: 34px;
+  background: linear-gradient(160deg, #ffffff, #e9e9ec);
+  box-shadow: inset 0 -6px 14px rgba(0, 0, 0, 0.06), inset 0 2px 2px #fff, 0 18px 40px rgba(17, 24, 39, 0.18), 0 2px 4px rgba(17, 24, 39, 0.1);
 }
-.viewer-stage img {
+.mock-screen {
+  position: relative;
+  aspect-ratio: 1;
+  background: #e8e7e1;
+  border: 6px solid #d9d9dc;
+  border-radius: 6px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+.mock-screen svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  font-family: Arial, Helvetica, sans-serif;
+  fill: #111;
+  background: #e8e7e1;
   opacity: 0;
-  transition: opacity 0.12s;
 }
-.viewer-stage img.on { opacity: 1; }
-.viewer-flash { position: absolute; opacity: 0; pointer-events: none; border-radius: 2px; }
-.viewer-flash.go { animation: epaper 0.5s steps(1) forwards; }
+.mock-screen svg.on { opacity: 1; }
+.mock-flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.mock-flash.go { animation: epaper 0.55s steps(1) forwards; }
 @keyframes epaper {
   0% { opacity: 1; background: #111; }
-  18% { opacity: 1; background: #f2f2ee; }
+  18% { opacity: 1; background: #e8e7e1; }
   36% { opacity: 1; background: #111; }
-  54% { opacity: 1; background: #f2f2ee; }
+  54% { opacity: 1; background: #e8e7e1; }
   72%, 100% { opacity: 0; }
 }
-.viewer-caption { font-size: 0.85rem; color: var(--muted); margin: 10px 0 14px; min-height: 1.5em; }
-.viewer-controls { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-.viewer-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.viewer-tabs button, .viewer-btn {
+/* the physical button on top of the case */
+.mock-key {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 70px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(#f4f4f6, #dcdce0);
+  box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 0 #fff;
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+.mock-key span { position: absolute; inset: 7px 18px auto; height: 3px; border-radius: 2px; background: var(--accent); opacity: 0.7; }
+.mock-key::after {
+  content: 'PRESS';
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 4px;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  animation: nudge 1.6s ease-in-out infinite;
+}
+@keyframes nudge { 50% { transform: translateX(-4px); } }
+.mock-key:hover { filter: brightness(1.04); }
+.mock-key:active { transform: translateY(5px); }
+.mock-key:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mock-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 30px; }
+.mock-dots button {
   font: inherit;
-  font-size: 0.78rem;
-  color: var(--fg);
-  background: var(--bg);
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: none;
   border: 1.5px solid var(--line);
   border-radius: 999px;
-  padding: 5px 14px;
+  padding: 3px 12px;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-.viewer-btn { width: 38px; height: 38px; padding: 0; border-radius: 50%; border-color: var(--fg); font-size: 0.7rem; }
-.viewer-tabs button:hover, .viewer-btn:hover { border-color: var(--accent); }
-.viewer-tabs button[aria-selected='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.mock-dots button[aria-selected='true'] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .mock-key::after { animation: none; } }
