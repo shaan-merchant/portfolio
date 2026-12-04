@@ -7,6 +7,7 @@ export const projects = [
     title: 'Drone Sensor Payload',
     org: 'Iwa Robotics',
     nda: true,
+    ndaNote: 'Parts of this project are under NDA, so no photos or specifics beyond this overview are shared. Happy to discuss what I can in an interview.',
     summary:
       'Raspberry Pi based sensor payload for a drone with a live data GUI and wireless alerts, from systems engineering through field testing. Details under NDA.',
     card: '/images/drone-payload-card.svg',
@@ -175,15 +176,15 @@ export const projects = [
     summary: 'Coded and deployed FPGA and C++ firmware onto a hexapod robot for control and movement.',
     card: '/images/hexapod-card.jpg',
     timeline: 'May to June 2025',
-    tags: ['FPGA', 'C++', 'Embedded Linux'],
+    tags: ['FPGA', 'C++', 'Embedded Linux', 'Servo Control', 'Quartus'],
     sections: [
       {
         label: 'Problem',
-        text: 'Develop and deploy firmware onto the DE1-Nano board for the hexapod robot. Utilize servo motors to implement forward, back, left, right, and initialization functionalities.',
+        text: 'Develop and deploy firmware onto the DE1-SoC board for the hexapod robot. Utilize servo motors to implement forward, back, left, right, and initialization functionalities.',
       },
       {
         label: 'Prototyping',
-        text: 'Designed and implemented a memory-mapped FPGA servo control circuit on the DE1 FPGA platform. Leveraged the on-board processor to develop an object-oriented C++ control architecture running on embedded Linux. Validated motion performance by testing and analyzing multiple servo positions to determine optimal movement profiles.',
+        text: 'Designed and implemented a memory-mapped FPGA servo control circuit on the DE1-SoC FPGA platform. Leveraged the on-board processor to develop an object-oriented C++ control architecture running on embedded Linux. Validated motion performance by testing and analyzing multiple servo positions to determine optimal movement profiles.',
       },
       {
         label: 'Result',
