@@ -215,7 +215,8 @@ export const projects = [
     title: 'Hexapod Spyder Robot',
     org: 'Embedded Systems',
     summary: 'Coded and deployed FPGA and C++ firmware onto a hexapod robot for control and movement.',
-    card: '/images/hexapod-card.jpg',
+    card: '/images/hexapod-card-walk.jpg',
+    cardVideo: '/videos/hexapod-card.mp4',
     timeline: 'May to June 2025',
     tags: ['FPGA', 'C++', 'Embedded Linux', 'Servo Control', 'Quartus'],
     sections: [
