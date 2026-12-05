@@ -212,6 +212,7 @@ export const projects = [
   },
   {
     slug: 'hexapod',
+    mediaSide: true,
     title: 'Hexapod Spyder Robot',
     org: 'Embedded Systems',
     summary: 'Coded and deployed FPGA and C++ firmware onto a hexapod robot for control and movement.',

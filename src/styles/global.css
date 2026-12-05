@@ -593,3 +593,17 @@ button.chip[aria-pressed='true'] .count { background: var(--bg); }
 /* Project cards tilt toward the cursor */
 .card { transform-style: preserve-3d; transition: transform 0.4s ease-out; will-change: transform; }
 .card.tilting { transition: transform 0.08s linear; }
+
+/* Project page with a tall video: media sits beside the write up */
+@media (min-width: 900px) {
+  .project-body.side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 56px;
+    align-items: start;
+    padding-bottom: 80px;
+  }
+  .project-body.side .media { padding: 0; position: sticky; top: 88px; }
+  .project-body.side .media video, .project-body.side .media img { max-height: 76vh; }
+  .project-body.side .writeup:last-child { padding-bottom: 0; }
+}

@@ -28,6 +28,7 @@ const { project } = Astro.props;
       </aside>
     )}
 
+    <div class:list={["project-body", { side: project.mediaSide }]}>
     <article class="writeup">
       {project.sections.map((s) => (
         <>
@@ -54,6 +55,7 @@ const { project } = Astro.props;
         ))}
       </div>
     )}
+    </div>
 
     {project.mockup === 'webnote' && <WebnoteMock />}
   </div>
