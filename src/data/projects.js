@@ -36,7 +36,7 @@ export const projects = [
     ],
     mockup: 'webnote',
     media: [
-      { type: 'video', src: '/videos/webnote-demo.mp4', poster: '/videos/webnote-demo.jpg', caption: 'Waking from the Spider-Man sleep screen to the dashboard' },
+      { type: 'video', src: '/videos/webnote-demo.mp4', poster: '/videos/webnote-demo.jpg', caption: 'Waking from the Spider-Man sleep screen to the dashboard (volume up)' },
       { type: 'image', src: '/images/webnote-calendar.jpg', caption: 'Weekly calendar view' },
       { type: 'image', src: '/images/webnote-gym.jpg', caption: 'Monthly gym habit tracker' },
     ],
