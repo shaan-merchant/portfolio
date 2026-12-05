@@ -6,6 +6,7 @@ import Skills from '../components/Skills.astro';
 import PcbParts from '../components/PcbParts.astro';
 import Oled from '../components/Oled.astro';
 import PcbServo from '../components/PcbServo.astro';
+import PcbBranches from '../components/PcbBranches.astro';
 import { site } from '../data/site.js';
 import { projects } from '../data/projects.js';
 
@@ -20,6 +21,15 @@ const highlights = [
   { when: 'Present', what: 'Vice President of Projects @ Northeastern SEDS' },
   { when: 'Present', what: 'Robotics Engineer Co-op @ Iwa Robotics' },
   { when: 'Present', what: 'CE + CS @ Northeastern University' },
+];
+
+// Parts that branch off timeline entries (at = index in highlights), wired into U1 over the bus
+const branchParts = [
+  { at: 0, kind: 'motor', label: 'M2 FLIPPER', tip: 'M2 · Gear motor. Flipped a lot of water bottles.' },
+  { at: 3, kind: 'btn', label: 'SW1 FIRST', tip: 'SW1 · Pressed hard enough for top 10 of 80,000+.' },
+  { at: 5, kind: 'jst', label: 'J2 ROVER', tip: 'J2 · Rover harness. 3rd place at URC.' },
+  { at: 6, kind: 'fpga', label: 'U3 FPGA', tip: 'U3 · FPGA. Helped 90+ students wire their own logic.' },
+  { at: 8, kind: 'imu', label: 'U4 IMU', tip: 'U4 · IMU. Knows which way is up, most days.' },
 ];
 ---
 <Base>
@@ -137,6 +147,7 @@ const highlights = [
           </div>
           <span class="silk silk-end">DESIGNED BY S. MERCHANT</span>
         </div>
+        <PcbBranches parts={branchParts} />
       </div>
     </section>
 

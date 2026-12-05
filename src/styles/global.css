@@ -799,3 +799,16 @@ button.chip[aria-pressed='true'] .count { background: var(--bg); }
   border-top: 3px dotted var(--copper);
   border-bottom: 3px dotted var(--copper);
 }
+
+/* Branch traces and bus lines (wide screens): entries wrap narrower to leave a lane for parts */
+@media (min-width: 960px) { .highlights li { max-width: 470px; } }
+.pcb-branches[hidden] { display: none; }
+.branch-svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.branch-svg path { fill: none; stroke: var(--copper); stroke-width: 2; stroke-linejoin: round; opacity: 0.75; transition: stroke 0.4s, filter 0.4s, opacity 0.4s; }
+.branch-svg .pad { fill: var(--hole); stroke: var(--copper); stroke-width: 2; transition: stroke 0.4s; }
+.branch-svg .via { fill: var(--copper); }
+.branch-svg text { fill: var(--silk); opacity: 0.6; font-size: 8px; letter-spacing: 1px; text-anchor: middle; font-family: var(--font); }
+.branch-svg .lit path { stroke: #ffc285; opacity: 1; filter: drop-shadow(0 0 3px rgba(255, 180, 105, 0.6)); }
+.branch-svg .lit .pad { stroke: #ffc285; }
+.bpart { z-index: 1; }
+.bpart svg { display: block; }

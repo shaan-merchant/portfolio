@@ -1,0 +1,98 @@
+---
+// Branch traces and bus lines on the Highlights PCB (wide screens only).
+// Some timeline entries get a trace from the end of their text to a part in the gap,
+// and every part joins its own lane of a bus that runs down into U1.
+// Positions depend on where the text wraps, so the script lays it all out at runtime.
+interface Props { parts: { at: number; kind: string; label: string; tip: string }[] }
+const { parts } = Astro.props;
+---
+<div class="pcb-branches" hidden>
+  <svg class="branch-svg" aria-hidden="true"></svg>
+  {parts.map((p) => (
+    <button type="button" class={`part bpart bpart-${p.kind}`} data-at={p.at} data-label={p.label} data-tip={p.tip} aria-label={p.tip}>
+      {p.kind === 'motor' && (
+        <span><svg viewBox="0 0 44 24" width="44" height="24"><path d="M0 8h4M0 16h4" stroke="#c98a4b" stroke-width="2" /><rect x="4" y="1" width="32" height="22" rx="4" fill="#9aa3b5" stroke="#d6dbe6" /><rect x="36" y="9" width="7" height="6" fill="#d6dbe6" /></svg></span>
+      )}
+      {p.kind === 'btn' && (
+        <span><svg viewBox="0 0 28 24" width="28" height="24"><rect x=".5" y=".5" width="27" height="23" rx="2" fill="#111827" stroke="#9aa3b5" /><circle cx="14" cy="12" r="7" fill="#c0392b" /><circle cx="14" cy="12" r="7" fill="none" stroke="#ff8a7a" opacity=".6" /></svg></span>
+      )}
+      {p.kind === 'jst' && (
+        <span><svg viewBox="0 0 32 18" width="32" height="18"><rect width="32" height="18" rx="1" fill="#f3f0e6" /><rect x="3" y="4" width="26" height="9" fill="#d8d3c3" /><rect x="6" y="6" width="4" height="5" fill="#c98a4b" /><rect x="14" y="6" width="4" height="5" fill="#c98a4b" /><rect x="22" y="6" width="4" height="5" fill="#c98a4b" /></svg></span>
+      )}
+      {p.kind === 'fpga' && (
+        <span><svg viewBox="0 0 38 38" width="38" height="38"><rect x="2" y="2" width="34" height="34" rx="2" fill="#111827" stroke="#c98a4b" stroke-width="3" stroke-dasharray="2 2" /><text x="19" y="22" font-size="7" fill="#cbd5e1" text-anchor="middle" font-family="monospace">FPGA</text></svg></span>
+      )}
+      {p.kind === 'imu' && (
+        <span><svg viewBox="0 0 24 24" width="24" height="24"><rect x="2" y="2" width="20" height="20" rx="1.5" fill="#111827" stroke="#c98a4b" stroke-width="2.5" stroke-dasharray="1.5 2" /><circle cx="7" cy="7" r="1.4" fill="#fff" opacity=".5" /></svg></span>
+      )}
+    </button>
+  ))}
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.pcb-branches');
+  const pcb = root?.closest<HTMLElement>('.pcb');
+  if (root && pcb) {
+    const svg = root.querySelector<SVGSVGElement>('.branch-svg')!;
+    const parts = [...root.querySelectorAll<HTMLElement>('.bpart')];
+    const lis = [...pcb.querySelectorAll<HTMLElement>('.highlights li')];
+    const wide = matchMedia('(min-width: 960px)');
+    const groups: SVGGElement[] = [];
+
+    function layout() {
+      const art = pcb!.querySelector('.pcb-art');
+      const u1 = pcb!.querySelector('.part-u1');
+      const mod = pcb!.querySelector('.pcb-module');
+      root!.hidden = !wide.matches || !art || !u1 || !mod;
+      if (root!.hidden) return;
+      const P = pcb!.getBoundingClientRect();
+      const box = (el: Element) => {
+        const q = el.getBoundingClientRect();
+        return { x: q.left - P.left, y: q.top - P.top, w: q.width, h: q.height };
+      };
+      const A = box(art!), U = box(u1!), M = box(mod!);
+      const busX = A.x - 70, partX = busX - 95, busY = M.y - 40;
+      svg.setAttribute('width', String(P.width));
+      svg.setAttribute('height', String(P.height));
+      svg.replaceChildren();
+      groups.length = 0;
+      parts.forEach((part, k) => {
+        const li = lis[Number(part.dataset.at)];
+        if (!li) return;
+        // end of the entry's last line of text
+        const range = document.createRange();
+        range.selectNodeContents(li);
+        const rects = [...range.getClientRects()];
+        const last = rects[rects.length - 1];
+        const x0 = last.right - P.left + 14, y = last.top - P.top + last.height / 2;
+        const half = part.offsetWidth / 2;
+        part.style.left = `${partX - half}px`;
+        part.style.top = `${y - part.offsetHeight / 2}px`;
+        const lane = busX + k * 9, bend = busY + k * 6;
+        const tx = U.x + 8 + k * 9, ty = U.y - 6;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.innerHTML = `
+          <path d="M${x0 + 3.5} ${y}H${partX - half - 4}M${partX + half + 4} ${y}H${lane - 8}l8 8V${bend}L${lane - 20} ${bend + 20}H${tx}V${ty}"/>
+          <circle class="pad" cx="${x0}" cy="${y}" r="3.5"/>
+          <circle class="via" cx="${lane}" cy="${y + 8}" r="2.2"/>
+          <text x="${partX}" y="${y + part.offsetHeight / 2 + 14}">${part.dataset.label}</text>`;
+        g.classList.toggle('lit', li.classList.contains('lit'));
+        svg.append(g);
+        groups[k] = g;
+      });
+      const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label.setAttribute('x', String(busX + ((parts.length - 1) * 9) / 2));
+      label.setAttribute('y', String(box(lis[0]).y + 4));
+      label.textContent = `BUS[0:${parts.length - 1}]`;
+      svg.append(label);
+    }
+
+    // a branch lights up when the current reaches its entry
+    const sync = () => parts.forEach((part, k) => groups[k]?.classList.toggle('lit', !!lis[Number(part.dataset.at)]?.classList.contains('lit')));
+    new MutationObserver(sync).observe(pcb, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    new ResizeObserver(layout).observe(pcb);
+    wide.addEventListener('change', layout);
+    document.fonts?.ready.then(layout);
+    layout();
+  }
+</script>
