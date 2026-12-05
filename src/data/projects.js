@@ -3,43 +3,31 @@
 
 export const projects = [
   {
-    slug: 'webnote',
-    title: 'Webnote E-Paper Assistant',
-    org: 'Personal Project',
+    slug: 'can-integration',
+    title: 'CAN Integration',
+    org: 'Iwa Robotics',
+    nda: true,
+    ndaNote: 'Parts of this project are under NDA, so no photos or specifics beyond this overview are shared. Happy to discuss what I can in an interview.',
     summary:
-      'Spider-Man inspired ESP32-S3 e-paper desk assistant that shows my calendar, Notion to-dos, Spotify album art, and gym and reading habits, with a hold to talk voice agent powered by the Claude API.',
-    card: '/images/webnote-card.jpg',
-    cardVideo: '/videos/webnote-card.mp4',
-    timeline: 'Dec 2026 · In development',
-    tags: ['ESP32-S3', 'C++', 'E-Paper', 'I2S Audio', 'Deep Sleep', 'Python', 'Claude API', 'Agentic AI', 'Whisper', 'Piper TTS', 'Notion API', 'Spotify API', 'Claude Code'],
+      'Brought ESCs, GPS, and sensor payloads onto CAN and designed a 15-port CAN splitter PCB, enabling motor health monitoring, RPM telemetry, diagnostics, and automated agentic aircraft checks.',
+    card: '/images/can-card.svg',
+    timeline: 'Fall 2026',
+    tags: ['CAN', 'PCB Design', 'Autodesk Fusion', 'ESCs', 'Telemetry', 'Diagnostics', 'Crimping', 'Soldering', 'Dashboard', 'Agentic AI'],
     sections: [
       {
         label: 'Problem',
-        text: 'I wanted one glanceable screen on my desk for my day, instead of opening separate apps for my calendar, to-dos, music, and habits, and a way to ask it questions hands free. The design is inspired by my favorite comic book character, Spider-Man, with a comic panel sleep screen and web and spider icons on the dashboard.',
+        text: 'Test flights lacked diagnostics and data. The goal was to pull richer telemetry from the motors, such as current draw, to monitor the health of our aircraft.',
       },
       {
-        label: 'Hardware & Firmware',
-        text: 'Built on an ESP32-S3 board with a 1.54 inch e-paper display. Wrote the C++ firmware with Claude Code, using GxEPD2 to draw the dashboard, ArduinoJson to parse server data, the ES8311 audio codec over I2S for the microphone and speaker, and deep sleep to save battery between refreshes.',
+        label: 'Approach',
+        text: 'Configured the CAN protocol on the ESCs, GPS, and sensor payloads to bring them onto a shared bus. Designed a 15-port CAN splitter PCB in Autodesk Fusion to broaden communication across the GPS, motors, and sensors, and built the harnesses through crimping, connector fabrication, and soldering. Developed a dashboard on the live response portal that runs automated agentic aircraft checks from the CAN telemetry.',
       },
       {
-        label: 'Dashboard',
-        text: 'The screen shows upcoming calendar events, to-dos pulled from Notion, the cover of the album I’m playing, pulled from the Spotify API, and gym and reading habit trackers that sync through the Notion API.',
-      },
-      {
-        label: 'Voice Agent',
-        text: 'Holding the BOOT button records a voice question and sends it to a Python server. Whisper turns it into text, then the Claude API uses tools to look up my to-dos and calendar and writes both the on-screen answer and a short spoken reply. Piper turns that reply into speech, and the board draws the answer and plays the audio.',
-      },
-      {
-        label: 'Next Steps',
-        text: 'Fix slow first connections after the board sits idle with a Wi-Fi keep-alive, and move the server to the cloud so the device works without my laptop.',
+        label: 'Result',
+        text: 'Reduced signal noise and enabled motor health monitoring, RPM telemetry, and diagnostics on our aircraft, with automated agentic aircraft checks on the live response portal.',
       },
     ],
-    mockup: 'webnote',
-    media: [
-      { type: 'video', src: '/videos/webnote-demo.mp4', poster: '/videos/webnote-demo.jpg', caption: 'Waking from the Spider-Man sleep screen to the dashboard (volume up)' },
-      { type: 'image', src: '/images/webnote-calendar.jpg', caption: 'Weekly calendar view' },
-      { type: 'image', src: '/images/webnote-gym.jpg', caption: 'Monthly gym habit tracker' },
-    ],
+    media: [],
   },
   {
     slug: 'drone-sensor-payload',
@@ -112,31 +100,43 @@ export const projects = [
     media: [],
   },
   {
-    slug: 'can-integration',
-    title: 'CAN Integration',
-    org: 'Iwa Robotics',
-    nda: true,
-    ndaNote: 'Parts of this project are under NDA, so no photos or specifics beyond this overview are shared. Happy to discuss what I can in an interview.',
+    slug: 'webnote',
+    title: 'Webnote E-Paper Assistant',
+    org: 'Personal Project',
     summary:
-      'Brought ESCs, GPS, and sensor payloads onto CAN and designed a 15-port CAN splitter PCB, enabling motor health monitoring, RPM telemetry, diagnostics, and automated agentic aircraft checks.',
-    card: '/images/can-card.svg',
-    timeline: 'Fall 2026',
-    tags: ['CAN', 'PCB Design', 'Autodesk Fusion', 'ESCs', 'Telemetry', 'Diagnostics', 'Crimping', 'Soldering', 'Dashboard', 'Agentic AI'],
+      'Spider-Man inspired ESP32-S3 e-paper desk assistant that shows my calendar, Notion to-dos, Spotify album art, and gym and reading habits, with a hold to talk voice agent powered by the Claude API.',
+    card: '/images/webnote-card.jpg',
+    cardVideo: '/videos/webnote-card.mp4',
+    timeline: 'Dec 2026 · In development',
+    tags: ['ESP32-S3', 'C++', 'E-Paper', 'I2S Audio', 'Deep Sleep', 'Python', 'Claude API', 'Agentic AI', 'Whisper', 'Piper TTS', 'Notion API', 'Spotify API', 'Claude Code'],
     sections: [
       {
         label: 'Problem',
-        text: 'Test flights lacked diagnostics and data. The goal was to pull richer telemetry from the motors, such as current draw, to monitor the health of our aircraft.',
+        text: 'I wanted one glanceable screen on my desk for my day, instead of opening separate apps for my calendar, to-dos, music, and habits, and a way to ask it questions hands free. The design is inspired by my favorite comic book character, Spider-Man, with a comic panel sleep screen and web and spider icons on the dashboard.',
       },
       {
-        label: 'Approach',
-        text: 'Configured the CAN protocol on the ESCs, GPS, and sensor payloads to bring them onto a shared bus. Designed a 15-port CAN splitter PCB in Autodesk Fusion to broaden communication across the GPS, motors, and sensors, and built the harnesses through crimping, connector fabrication, and soldering. Developed a dashboard on the live response portal that runs automated agentic aircraft checks from the CAN telemetry.',
+        label: 'Hardware & Firmware',
+        text: 'Built on an ESP32-S3 board with a 1.54 inch e-paper display. Wrote the C++ firmware with Claude Code, using GxEPD2 to draw the dashboard, ArduinoJson to parse server data, the ES8311 audio codec over I2S for the microphone and speaker, and deep sleep to save battery between refreshes.',
       },
       {
-        label: 'Result',
-        text: 'Reduced signal noise and enabled motor health monitoring, RPM telemetry, and diagnostics on our aircraft, with automated agentic aircraft checks on the live response portal.',
+        label: 'Dashboard',
+        text: 'The screen shows upcoming calendar events, to-dos pulled from Notion, the cover of the album I’m playing, pulled from the Spotify API, and gym and reading habit trackers that sync through the Notion API.',
+      },
+      {
+        label: 'Voice Agent',
+        text: 'Holding the BOOT button records a voice question and sends it to a Python server. Whisper turns it into text, then the Claude API uses tools to look up my to-dos and calendar and writes both the on-screen answer and a short spoken reply. Piper turns that reply into speech, and the board draws the answer and plays the audio.',
+      },
+      {
+        label: 'Next Steps',
+        text: 'Fix slow first connections after the board sits idle with a Wi-Fi keep-alive, and move the server to the cloud so the device works without my laptop.',
       },
     ],
-    media: [],
+    mockup: 'webnote',
+    media: [
+      { type: 'video', src: '/videos/webnote-demo.mp4', poster: '/videos/webnote-demo.jpg', caption: 'Waking from the Spider-Man sleep screen to the dashboard (volume up)' },
+      { type: 'image', src: '/images/webnote-calendar.jpg', caption: 'Weekly calendar view' },
+      { type: 'image', src: '/images/webnote-gym.jpg', caption: 'Monthly gym habit tracker' },
+    ],
   },
   {
     slug: 'moteus-n1-interface-pcb',
