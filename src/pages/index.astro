@@ -62,11 +62,12 @@ const highlights = [
                 {h.what}
               </li>
             ))}
+            <!-- the trace ends at the OLED: when the current gets here the board powers on -->
+            <li class="oled-node"><Oled /></li>
           </ul>
 
           <!-- silkscreen line art -->
           <div class="pcb-side">
-          <Oled />
           <div class="pcb-art" aria-hidden="true">
             <figure>
               <svg viewBox="0 0 100 100">

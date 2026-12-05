@@ -764,10 +764,9 @@ button.chip[aria-pressed='true'] .count { background: var(--bg); }
 .pcb:not(.powered) .led { animation: none; background: #5a4520; box-shadow: none; }
 .pcb:not(.powered) .oled canvas { filter: none; }
 
-/* Right column of the Highlights PCB: OLED on top, line art below */
-.pcb-side { display: flex; flex-direction: column; gap: 28px; }
-@media (min-width: 761px) {
-  .pcb-body { grid-template-columns: minmax(0, 1fr) 284px; }
-  .pcb-side { margin-top: -30px; }
-}
-@media (max-width: 760px) { .oled { max-width: 300px; } }
+/* Right column of the Highlights PCB: line art */
+.pcb-side { display: flex; flex-direction: column; }
+.pcb-art { flex: 1; }
+/* OLED at the end of the timeline trace: its label sits where a date would */
+.oled-node .oled { max-width: 288px; }
+.oled-node .oled-label { font-size: 0.72rem; line-height: 18px; color: var(--copper); letter-spacing: 0.08em; margin: 0 0 8px; }
