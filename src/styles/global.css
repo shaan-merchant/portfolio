@@ -590,49 +590,6 @@ button.chip[aria-pressed='true'] .count { background: var(--bg); }
 .mock-dots button[aria-selected='true'] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .mock-key::after { animation: none; } }
 
-/* Highlights "power on": bright current fills the trace as you scroll */
-.highlights { position: relative; }
-.highlights .current {
-  position: absolute;
-  left: 18px;
-  top: 9px;
-  width: 4px;
-  height: 0;
-  border-radius: 2px;
-  background: linear-gradient(#ffd9a8, #ffb469);
-  box-shadow: 0 0 8px 2px rgba(255, 180, 105, 0.55);
-  transition: height 0.25s ease-out;
-  pointer-events: none;
-}
-/* the spark at the front of the current */
-.highlights .current::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -5px;
-  width: 10px;
-  height: 10px;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 2px, #ffcf8f 3px, transparent 6px);
-  box-shadow: 0 0 12px 4px rgba(255, 190, 120, 0.7);
-}
-.highlights .current.done::after { opacity: 0; }
-.highlights li::before, .highlights li::after { transition: box-shadow 0.3s, background 0.3s, filter 0.3s; }
-.highlights li.lit:not(.live)::before {
-  background: radial-gradient(circle, var(--hole) 0 3.5px, #ffc285 4px);
-  box-shadow: 0 0 10px 2px rgba(255, 180, 105, 0.6);
-}
-.highlights li.lit::after { background: #ffc285; box-shadow: 0 0 6px rgba(255, 180, 105, 0.6); }
-.highlights li .when, .highlights li { transition: opacity 0.4s; }
-.highlights li:not(.lit) { opacity: 0.55; }
-/* LEDs on "Present" entries stay dark until the current reaches them */
-.highlights li.live:not(.lit)::before { animation: none; box-shadow: none; background: radial-gradient(circle, #1d3b2a 0 3.5px, #2a5a3c 4px); }
-@media (prefers-reduced-motion: reduce) {
-  .highlights .current { transition: none; }
-  .highlights li:not(.lit) { opacity: 1; }
-}
-
 /* Project cards tilt toward the cursor */
 .card { transform-style: preserve-3d; transition: transform 0.4s ease-out; will-change: transform; }
 .card.tilting { transition: transform 0.08s linear; }
