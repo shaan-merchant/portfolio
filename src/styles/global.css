@@ -607,3 +607,89 @@ button.chip[aria-pressed='true'] .count { background: var(--bg); }
   .project-body.side .media video, .project-body.side .media img { max-height: 76vh; }
   .project-body.side .writeup:last-child { padding-bottom: 0; }
 }
+
+/* PCB parts: OLED module and components with hover notes */
+.pcb-parts { position: relative; width: 380px; height: 140px; flex: none; }
+.parts-traces { position: absolute; inset: 0; width: 100%; height: 100%; }
+.parts-traces path { fill: none; stroke: var(--copper); stroke-width: 2.5; stroke-linejoin: round; opacity: 0.85; }
+.oled { position: absolute; left: 0; top: 0; }
+.oled-label { display: block; font-size: 0.55rem; letter-spacing: 0.12em; opacity: 0.7; margin: 0 0 4px 2px; }
+.oled-pcb {
+  position: relative;
+  width: 182px;
+  padding: 28px 10px 10px;
+  border-radius: 6px;
+  background: #0c1d4a;
+  box-shadow: inset 0 0 0 1.5px rgba(238, 241, 248, 0.5);
+}
+.oled-pins { position: absolute; top: 4px; left: 50%; translate: -50% 0; display: flex; gap: 10px; }
+.oled-pins i { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle, var(--hole) 0 2px, var(--copper) 2.5px); }
+.oled-pinlabels { position: absolute; top: 15px; left: 50%; translate: -50% 0; display: flex; gap: 2px; font-size: 0.42rem; opacity: 0.6; }
+.oled-pinlabels b { width: 17px; text-align: center; font-weight: 400; }
+.oled-glass { background: #050608; border-radius: 3px; padding: 4px; box-shadow: inset 0 0 0 1px #000, 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.oled canvas {
+  display: block;
+  width: 154px;
+  height: 77px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 2px rgba(110, 200, 255, 0.45));
+}
+
+.part {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--silk);
+  font: inherit;
+  cursor: help;
+}
+.part::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 4px;
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--silk);
+  color: var(--mask);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s, translate 0.15s;
+  z-index: 2;
+}
+.part:hover::after, .part:focus-visible::after { opacity: 1; translate: -50% 0; }
+.part:hover > span, .part:focus-visible > span { filter: brightness(1.3) drop-shadow(0 0 6px rgba(255, 200, 140, 0.6)); }
+.part:focus-visible { outline: 1.5px dashed var(--silk); outline-offset: 4px; }
+.part > span { display: grid; place-items: center; transition: filter 0.15s; }
+.chip {
+  position: relative;
+  color: #cbd5e1;
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  background: #111827;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+  /* pins on all four sides */
+  outline: 5px dotted var(--copper);
+  outline-offset: 0;
+}
+.chip .dot { position: absolute; top: 6px; left: 6px; width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); }
+.xtal { width: 36px; height: 16px; border-radius: 8px; background: linear-gradient(#e9edf5, #9aa3b5); color: #13285e; font-size: 0.5rem; font-weight: 700; }
+.res { width: 36px; height: 14px; border-radius: 6px; background: #d9c39a; display: flex !important; gap: 5px; justify-content: center; box-shadow: -9px 0 0 -4px var(--copper), 9px 0 0 -4px var(--copper); }
+.res i { width: 3px; height: 14px; background: #7a3b12; }
+.res i:nth-child(2) { background: #111; }
+.res i:nth-child(3) { background: #d97706; }
+.cap { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4b6cb7, #1e2f66); box-shadow: 0 0 0 2px #9aa3b5; font-size: 0.42rem; }
+.led { width: 12px; height: 12px; border-radius: 3px; background: #ffb020; box-shadow: 0 0 8px 2px rgba(255, 176, 32, 0.7); animation: heartbeat 1.2s ease-in-out infinite; }
+@keyframes heartbeat { 0%, 60%, 100% { opacity: 1; } 30% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .led { animation: none; } }
+@media (max-width: 760px) { .pcb-parts { transform: scale(0.85); transform-origin: left top; margin: 0 -57px -21px 0; } }
