@@ -54,6 +54,7 @@ const highlights = [
         <span class="silk">SM-TIMELINE · REV {new Date().getFullYear()}</span>
         <div class="pcb-body">
           <ul class="highlights">
+            <span class="current" aria-hidden="true"></span>
             {highlights.map((h, i) => (
               <li class:list={[{ live: h.when === 'Present' }]}>
                 <span class="when"><span class="ref">TP{i + 1}</span>{h.when}</span>
@@ -141,6 +142,28 @@ const highlights = [
   </div>
 
   <script>
+    // Highlights timeline "powers on": current flows down the copper trace as you scroll,
+    // and each test point lights up when it arrives.
+    const list = document.querySelector<HTMLElement>('.highlights');
+    const current = list?.querySelector<HTMLElement>('.current');
+    if (list && current) {
+      const items = [...list.querySelectorAll<HTMLElement>('li')];
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const last = items[items.length - 1].offsetTop;
+        const reach = still ? last : innerHeight * 0.62 - list.getBoundingClientRect().top;
+        const h = Math.max(0, Math.min(last, reach));
+        current.style.height = `${h}px`;
+        current.classList.toggle('done', h >= last);
+        items.forEach((li) => li.classList.toggle('lit', li.offsetTop <= h + 1));
+      };
+      update();
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('resize', update);
+    }
+
     const el = document.querySelector('.typed');
     if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const words = el.dataset.words.split('|');
