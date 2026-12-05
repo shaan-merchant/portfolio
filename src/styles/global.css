@@ -693,3 +693,25 @@ button.chip[aria-pressed='true'] .count { background: var(--bg); }
 @keyframes heartbeat { 0%, 60%, 100% { opacity: 1; } 30% { opacity: 0.25; } }
 @media (prefers-reduced-motion: reduce) { .led { animation: none; } }
 @media (max-width: 760px) { .pcb-parts { transform: scale(0.85); transform-origin: left top; margin: 0 -57px -21px 0; } }
+
+/* Project groups */
+.project-group + .project-group { margin-top: 64px; }
+.project-group[hidden] { display: none; }
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.group-title::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.group-count {
+  font-size: 0.65rem;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.group-blurb { color: var(--muted); font-size: 0.85rem; margin: 6px 0 24px; max-width: 640px; }

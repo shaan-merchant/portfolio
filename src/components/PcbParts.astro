@@ -14,7 +14,7 @@ const parts = [
     <path d="M182 46H214V44H236M182 58H200V104H236M262 40V30H318M276 104H290M316 104H340M262 70V84H300V92" />
   </svg>
 
-  <div class="oled" role="img" aria-label="OLED display showing a looping status animation">
+  <div class="oled" role="img" aria-label="OLED display cycling through robot boot, scope, motor and rover screens">
     <span class="oled-label">OLED1 · 128×64 I2C</span>
     <div class="oled-pcb">
       <div class="oled-pins"><i></i><i></i><i></i><i></i></div>
@@ -58,7 +58,7 @@ const parts = [
     ];
     const sprite = (rows: string[], x: number, y: number, s = 2) =>
       rows.forEach((row, r) => [...row].forEach((c, k) => c === '1' && g.fillRect(x + k * s, y + r * s, s, s)));
-    const boot = ['SM-OS V2026', 'LOADING ROBOTS...', 'MOUNT /COFFEE', 'PCB CHECK... OK', 'READY.'];
+    const boot = ['SM-OS V2026', 'IMU....... OK', 'MOTORS.... OK', 'CAN BUS... OK', 'ARMED.'];
     const apps = [
       (t: number) => {
         const n = Math.min(boot.length, Math.floor(t / 0.55) + 1);
@@ -76,21 +76,34 @@ const parts = [
           g.fillRect(x, Math.round(54 + 6 * Math.sin((x + t * 60) / 9)), 1, 1);
         }
       },
+      // motor telemetry, six ESCs like the hexacopter
       (t: number) => {
-        const coffee = 60 + Math.round(30 * Math.abs(Math.sin(t / 2)));
-        text('MODE   BUILDING', 2, 19);
-        text(`COFFEE ${coffee}%`, 2, 30);
-        g.fillRect(86, 30, 38, 1); g.fillRect(86, 36, 38, 1); g.fillRect(86, 30, 1, 7); g.fillRect(123, 30, 1, 7);
-        g.fillRect(88, 32, Math.round((34 * coffee) / 100), 3);
-        text(`BUGS   ${1300 + Math.floor(t * 7)} FIXED`, 2, 41);
-        text('LEDS   ALL GREEN', 2, 52);
+        text('ESC RPM', 2, 19);
+        text(`BATT ${98 - (Math.floor(t * 3) % 12)}%`, 74, 19);
+        for (let m = 0; m < 6; m++) {
+          const h = Math.round(18 + 9 * Math.sin(t * 3 + m * 1.1) + 4 * Math.sin(t * 7.3 + m));
+          const x = 8 + m * 20;
+          g.fillRect(x, 54 - h, 10, h);
+          text(String(m + 1), x + 3, 56);
+        }
       },
+      // rover driving over rough ground
       (t: number) => {
-        text('WITH GREAT', 2, 22);
-        text('POWER...', 2, 32);
-        const y = 20 + Math.round(18 * (1 - Math.cos(t * 1.6)) / 2);
-        g.fillRect(100, BAR, 1, y - BAR + 4);
-        sprite(spider[Math.floor(t * 6) % 2], 88, y);
+        text('ROVER AUTO', 2, 19);
+        text(`${(t * 0.8 + 12).toFixed(1)}M`, 92, 19);
+        const ground = (x: number) => 56 + Math.round(2 * Math.sin((x + t * 40) / 7) + 1.5 * Math.sin((x + t * 40) / 3.1));
+        for (let x = 0; x < W; x++) g.fillRect(x, ground(x), 1, 1);
+        for (let k = 0; k < 6; k++) { const rx = Math.floor((k * 29 - t * 40) % 140 + 140) % 140 - 6; g.fillRect(rx, ground(rx) - 2, 3, 2); }
+        const x0 = 46;
+        const wy = [0, 8, 16].map((dx) => ground(x0 + dx + 1) - 3);
+        const bodyY = Math.round((wy[0] + wy[1] + wy[2]) / 3) - 6;
+        wy.forEach((y, k) => { g.fillRect(x0 + k * 8, y, 3, 3); });
+        g.fillRect(x0 + 1, bodyY + 3, 16, 1);
+        wy.forEach((y, k) => g.fillRect(x0 + k * 8 + 1, bodyY + 3, 1, y - bodyY - 3));
+        g.fillRect(x0 + 2, bodyY - 1, 13, 4);
+        g.fillRect(x0 + 12, bodyY - 6, 1, 5);
+        g.fillRect(x0 + 11, bodyY - 8, 4, 2);
+        if (Math.floor(t * 3) % 2) g.fillRect(x0 + 3, bodyY - 3, 2, 1);
       },
     ];
     const DUR = 4;

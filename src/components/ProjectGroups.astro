@@ -1,0 +1,22 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { projects, projectGroups } from '../data/projects.js';
+
+const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
+const listed = new Set(projectGroups.flatMap((g) => g.slugs));
+// anything not placed in a group still shows, at the end
+const rest = projects.filter((p) => !listed.has(p.slug));
+const groups = [
+  ...projectGroups.map((g) => ({ ...g, items: g.slugs.map((s) => bySlug[s]).filter(Boolean) })),
+  ...(rest.length ? [{ name: 'More', blurb: '', items: rest }] : []),
+];
+---
+{groups.map((g) => (
+  <div class="project-group" data-group>
+    <h3 class="group-title">{g.name}<span class="group-count">{g.items.length}</span></h3>
+    {g.blurb && <p class="group-blurb">{g.blurb}</p>}
+    <div class="grid">
+      {g.items.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </div>
+))}

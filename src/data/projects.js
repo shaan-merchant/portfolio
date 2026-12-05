@@ -317,3 +317,17 @@ export const projects = [
     media: [{ type: 'image', src: '/images/plant-guardian-poster.jpg', caption: 'Research poster' }],
   },
 ];
+
+// How the Projects grid is grouped, in display order. Every project slug should appear once.
+export const projectGroups = [
+  {
+    name: 'Robotics',
+    blurb: 'Drones, rovers, legged robots and competition robots, from mechanisms and PCBs to firmware and control.',
+    slugs: ['drone-gimbal', 'can-integration', 'drone-sensor-payload', 'moteus-n1-interface-pcb', 'martian-soil-drill', 'hexapod', 'frc'],
+  },
+  {
+    name: 'Embedded & AI',
+    blurb: 'Devices and models built on the same stack: microcontrollers, edge AI and agents.',
+    slugs: ['webnote', 'plant-guardian', 'daignose'],
+  },
+];

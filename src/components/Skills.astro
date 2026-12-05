@@ -63,6 +63,9 @@ const groups = skillGroups.map((g) => ({
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
     const keep = chip ? new Set(chip.dataset.projects!.split(' ')) : null;
     cards.forEach((card) => (card.hidden = !!keep && !keep.has(card.dataset.slug!)));
+    document.querySelectorAll<HTMLElement>('#projects [data-group]').forEach((g) => {
+      g.hidden = !g.querySelector('.card:not([hidden])');
+    });
     if (!status) return;
     status.hidden = !chip;
     if (chip) {
