@@ -243,7 +243,8 @@ export const projects = [
     title: 'FIRST Robotics Competition',
     org: 'FRC Team 2638',
     summary: 'Led mechanical, electrical, and software integration for 5 mechanisms as Team Build and Design Lead.',
-    card: '/images/frc-card.jpg',
+    card: '/images/frc-card-shot.jpg',
+    cardVideo: '/videos/frc-card.mp4',
     timeline: 'Jan to Aug 2024',
     tags: ['Leadership', 'Mechanical', 'Integration'],
     sections: [
