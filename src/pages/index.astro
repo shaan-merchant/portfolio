@@ -62,8 +62,6 @@ const highlights = [
                 {h.what}
               </li>
             ))}
-            <!-- the trace ends at the OLED: when the current gets here the board powers on -->
-            <li class="oled-node"><Oled /></li>
           </ul>
 
           <!-- silkscreen line art -->
@@ -125,7 +123,16 @@ const highlights = [
               <span class="pin gnd" title="Ground. Every good board needs one."><i></i><span>GND</span></span>
             </div>
           </div>
-          <PcbParts />
+          <!-- MCU cluster wired to the OLED over I2C, bottom right of the board -->
+          <div class="pcb-module">
+            <PcbParts />
+            <svg class="oled-bus" viewBox="0 0 56 180" aria-hidden="true">
+              {['VCC', 'SCL', 'SDA', 'GND'].map((n, i) => (
+                <g><path d={`M0 ${69.5 + i * 19}H56`} /><text x="28" y={`${66 + i * 19}`}>{n}</text></g>
+              ))}
+            </svg>
+            <Oled />
+          </div>
           <span class="silk silk-end">DESIGNED BY S. MERCHANT</span>
         </div>
       </div>

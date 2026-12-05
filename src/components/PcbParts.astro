@@ -1,16 +1,16 @@
 ---
 // Parts for the Highlights PCB: a few components with hover notes.
 const parts = [
-  { id: 'u1', x: 10, y: 18, tip: 'U1 · Main processor. Runs on coffee and curiosity.' },
-  { id: 'y1', x: 92, y: 22, tip: 'Y1 · 16 MHz crystal. Keeps me on schedule, mostly.' },
-  { id: 'r1', x: 10, y: 96, tip: 'R1 · 10 kΩ. Resistance to giving up.' },
-  { id: 'c1', x: 64, y: 92, tip: 'C1 · 100 µF. Stores ideas for later.' },
-  { id: 'd1', x: 114, y: 96, tip: 'D1 · Heartbeat LED. Still blinking.' },
+  { id: 'u1', x: 88, y: 62, tip: 'U1 · Main processor. Runs on coffee and curiosity.' },
+  { id: 'y1', x: 10, y: 30, tip: 'Y1 · 16 MHz crystal. Keeps me on schedule, mostly.' },
+  { id: 'r1', x: 10, y: 110, tip: 'R1 · 10 kΩ. Resistance to giving up.' },
+  { id: 'c1', x: 30, y: 150, tip: 'C1 · 100 µF. Stores ideas for later.' },
+  { id: 'd1', x: 128, y: 150, tip: 'D1 · Heartbeat LED. Still blinking.' },
 ];
 ---
 <div class="pcb-parts">
-  <svg class="parts-traces" viewBox="0 0 150 140" aria-hidden="true">
-    <path d="M36 40V30H92M50 104H64M90 104H114M36 70V84H74V92" />
+  <svg class="parts-traces" viewBox="0 0 150 180" aria-hidden="true">
+    <path d="M46 38H70V75H88M46 117H70V100H88M54 162H100V114M114 114V156H128M140 69.5H150M140 88.5H150M140 107.5H150M126 114V126.5H150" />
   </svg>
 
   {parts.map((p) => (
