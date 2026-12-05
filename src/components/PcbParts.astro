@@ -15,7 +15,7 @@ const parts = [
 
   {parts.map((p) => (
     <button type="button" class={`part part-${p.id}`} style={`left:${p.x}px;top:${p.y}px`} data-tip={p.tip} aria-label={p.tip}>
-      {p.id === 'u1' && <span class="chip"><span class="dot"></span>U1</span>}
+      {p.id === 'u1' && <span class="ic"><span class="dot"></span>U1</span>}
       {p.id === 'y1' && <span class="xtal">Y1</span>}
       {p.id === 'r1' && <span class="res"><i></i><i></i><i></i></span>}
       {p.id === 'c1' && <span class="cap">C1</span>}

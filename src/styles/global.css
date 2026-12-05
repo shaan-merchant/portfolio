@@ -712,7 +712,7 @@ button.chip[aria-pressed='true'] .count { background: var(--bg); }
 .part:hover > span, .part:focus-visible > span { filter: brightness(1.3) drop-shadow(0 0 6px rgba(255, 200, 140, 0.6)); }
 .part:focus-visible { outline: 1.5px dashed var(--silk); outline-offset: 4px; }
 .part > span { display: grid; place-items: center; transition: filter 0.15s; }
-.chip {
+.part .ic {
   position: relative;
   color: #cbd5e1;
   width: 52px;
@@ -726,7 +726,7 @@ button.chip[aria-pressed='true'] .count { background: var(--bg); }
   outline: 5px dotted var(--copper);
   outline-offset: 0;
 }
-.chip .dot { position: absolute; top: 6px; left: 6px; width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); }
+.part .ic .dot { position: absolute; top: 6px; left: 6px; width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); }
 .xtal { width: 36px; height: 16px; border-radius: 8px; background: linear-gradient(#e9edf5, #9aa3b5); color: #13285e; font-size: 0.5rem; font-weight: 700; }
 .res { width: 36px; height: 14px; border-radius: 6px; background: #d9c39a; display: flex !important; gap: 5px; justify-content: center; box-shadow: -9px 0 0 -4px var(--copper), 9px 0 0 -4px var(--copper); }
 .res i { width: 3px; height: 14px; background: #7a3b12; }
