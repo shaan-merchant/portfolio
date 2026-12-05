@@ -14,7 +14,7 @@ const { project } = Astro.props;
 </a>
 
 <script>
-  // Tilt the card a few degrees toward the cursor, with a soft glare on the image.
+  // Tilt the card a few degrees toward the cursor.
   if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
     document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
@@ -22,8 +22,6 @@ const { project } = Astro.props;
         const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         card.classList.add('tilting');
         card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 10}deg) translateY(-4px)`;
-        card.style.setProperty('--gx', `${x * 100}%`);
-        card.style.setProperty('--gy', `${y * 160}%`);
       });
       card.addEventListener('pointerleave', () => {
         card.classList.remove('tilting');
