@@ -4,12 +4,13 @@ import ProjectGroups from '../components/ProjectGroups.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import Skills from '../components/Skills.astro';
 import PcbParts from '../components/PcbParts.astro';
+import Oled from '../components/Oled.astro';
 import { site } from '../data/site.js';
 import { projects } from '../data/projects.js';
 
 const highlights = [
   { when: '2017', what: 'Built my first robot to flip water bottles' },
-  { when: '2018', what: 'Assembled a 3D printer to sell fidget spinners in middle school' },
+  { when: '2018', what: 'Assembled a 3D printer in middle school to sell fidget spinners' },
   { when: '2022', what: 'Coded dAIgnose, $1,750 in research grants' },
   { when: '2024', what: 'FIRST Dean’s List Award, top 10 of 80,000+ globally' },
   { when: 'Fall 2024', what: 'Started Northeastern abroad in Northern Ireland' },
@@ -54,6 +55,7 @@ const highlights = [
         <span class="silk">SM-TIMELINE · REV {new Date().getFullYear()}</span>
         <div class="pcb-body">
           <ul class="highlights">
+            <span class="current" aria-hidden="true"></span>
             {highlights.map((h, i) => (
               <li class:list={[{ live: h.when === 'Present' }]}>
                 <span class="when"><span class="ref">TP{i + 1}</span>{h.when}</span>
@@ -63,6 +65,8 @@ const highlights = [
           </ul>
 
           <!-- silkscreen line art -->
+          <div class="pcb-side">
+          <Oled />
           <div class="pcb-art" aria-hidden="true">
             <figure>
               <svg viewBox="0 0 100 100">
@@ -107,6 +111,7 @@ const highlights = [
               <figcaption>ART4 TRAILS</figcaption>
             </figure>
           </div>
+          </div>
         </div>
 
         <div class="pcb-foot">
@@ -140,6 +145,32 @@ const highlights = [
   </div>
 
   <script>
+    // Highlights timeline "powers on": current flows down the copper trace as you scroll,
+    // and each test point lights up when it arrives.
+    const list = document.querySelector<HTMLElement>('.highlights');
+    const current = list?.querySelector<HTMLElement>('.current');
+    if (list && current) {
+      const items = [...list.querySelectorAll<HTMLElement>('li')];
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const last = items[items.length - 1].offsetTop;
+        // once the board is powered it stays fully lit
+        const powered = list.closest('.pcb')?.classList.contains('powered');
+        const reach = still || powered ? last : innerHeight * 0.62 - list.getBoundingClientRect().top;
+        const h = Math.max(0, Math.min(last, reach));
+        current.style.height = `${h}px`;
+        current.classList.toggle('done', h >= last);
+        // once the current reaches the last test point the whole board is powered: OLED and LEDs come on
+        if (h >= last) list.closest('.pcb')?.classList.add('powered');
+        items.forEach((li) => li.classList.toggle('lit', li.offsetTop <= h + 1));
+      };
+      update();
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('resize', update);
+    }
+
     const el = document.querySelector('.typed');
     if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const words = el.dataset.words.split('|');
