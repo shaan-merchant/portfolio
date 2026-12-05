@@ -177,7 +177,8 @@ export const projects = [
     org: 'NURover',
     summary:
       'Auger soil sampling system designed in SolidWorks and built with FDM/SLS 3D printing and CNC machining for the University Rover Challenge.',
-    card: '/images/auger-card.jpg',
+    card: '/images/auger-card-cad.jpg',
+    cardVideo: '/videos/auger-card.mp4',
     timeline: 'Jan to Mar 2025',
     tags: ['SolidWorks', '3D Printing', 'CNC', 'Rapid Prototyping', 'Mechanical Design', 'STM32', 'Sensor Integration'],
     sections: [
