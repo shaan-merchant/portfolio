@@ -23,7 +23,7 @@ export const projects = [
       },
       {
         label: 'Dashboard',
-        text: 'The screen shows upcoming calendar events, to-dos pulled from Notion, the cover of the album I’m playing, pulled from the Spotify API, and weekly gym and reading habit trackers.',
+        text: 'The screen shows upcoming calendar events, to-dos pulled from Notion, the cover of the album I’m playing, pulled from the Spotify API, and gym and reading habit trackers that sync through the Notion API.',
       },
       {
         label: 'Voice Agent',
@@ -38,7 +38,6 @@ export const projects = [
     media: [
       { type: 'video', src: '/videos/webnote-demo.mp4', poster: '/videos/webnote-demo.jpg', caption: 'Waking from the Spider-Man sleep screen to the dashboard' },
       { type: 'image', src: '/images/webnote-calendar.jpg', caption: 'Weekly calendar view' },
-      { type: 'image', src: '/images/webnote-todos.jpg', caption: 'To-dos pulled from Notion' },
       { type: 'image', src: '/images/webnote-gym.jpg', caption: 'Monthly gym habit tracker' },
     ],
   },
