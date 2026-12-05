@@ -200,9 +200,9 @@ export const projects = [
       },
     ],
     media: [
+      { type: 'image', src: '/images/auger-drawing.png', caption: 'SolidWorks drawing: top, front, side and expanded views' },
       { type: 'video', src: '/videos/auger-demo.mp4', poster: '/videos/auger-demo.jpg', caption: 'Auger test run' },
       { type: 'image', src: '/images/auger-test.jpg', caption: 'Bench testing the sample collection' },
-      { type: 'image', src: '/images/auger-drawing.png', caption: 'SolidWorks drawing: top, front, side and expanded views' },
       {
         type: 'embed',
         src: 'https://docs.google.com/presentation/d/1reDm3vHrUkFBi7VBBymIzAw7wFAnuNQunYwdLdTuwRs/embed?slide=2&start=false',
