@@ -72,7 +72,7 @@ const { parts } = Astro.props;
         const tx = U.x + 8 + k * 9, ty = U.y - 6;
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         g.innerHTML = `
-          <path d="M${x0 + 3.5} ${y}H${partX - half - 4}M${partX + half + 4} ${y}H${lane - 8}l8 8V${bend}L${lane - 20} ${bend + 20}H${tx}V${ty}"/>
+          <path d="M${x0 + 3.5} ${y}H${partX - half - 4}M${partX + half + 4} ${y}H${lane - 8}l8 8V${bend}L${lane - 20} ${bend + 20}H${tx + 10}l-10 10V${ty}"/>
           <circle class="pad" cx="${x0}" cy="${y}" r="3.5"/>
           <circle class="via" cx="${lane}" cy="${y + 8}" r="2.2"/>
           <text x="${partX}" y="${y + part.offsetHeight / 2 + 14}">${part.dataset.label}</text>`;
