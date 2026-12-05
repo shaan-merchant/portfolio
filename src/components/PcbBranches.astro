@@ -51,7 +51,7 @@ const { parts } = Astro.props;
         return { x: q.left - P.left, y: q.top - P.top, w: q.width, h: q.height };
       };
       const A = box(art!), U = box(u1!), M = box(mod!);
-      const busX = A.x - 70, partX = busX - 95, busY = M.y - 40;
+      const busX = A.x - 70, partX = busX - 95, busY = M.y - 72;
       svg.setAttribute('width', String(P.width));
       svg.setAttribute('height', String(P.height));
       svg.replaceChildren();
