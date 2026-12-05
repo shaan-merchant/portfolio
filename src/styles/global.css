@@ -771,4 +771,31 @@ button.chip[aria-pressed='true'] .count { background: var(--bg); }
 .oled-bus path { fill: none; stroke: var(--copper); stroke-width: 2.5; opacity: 0.85; }
 .oled-bus text { fill: var(--silk); opacity: 0.6; font-size: 6px; text-anchor: middle; font-family: var(--font); }
 .pcb-foot .silk-end { flex-basis: 100%; }
-@media (max-width: 600px) { .pcb-module { zoom: 0.62; margin: 0 auto; } }
+@media (max-width: 600px) { .pcb-module { zoom: 0.52; margin: 0 auto; } }
+
+/* M1 servo and U2 driver: the horn sweeps once the board is powered */
+.pcb-servo { position: relative; width: 130px; height: 180px; flex: none; }
+.servo-traces { position: absolute; inset: 0; width: 100%; height: 100%; }
+.servo-traces path { fill: none; stroke-width: 2.5; }
+.servo-traces .cu { stroke: var(--copper); opacity: 0.85; stroke-linejoin: round; }
+.servo-traces text { fill: var(--silk); opacity: 0.6; font-size: 7px; text-anchor: middle; font-family: var(--font); letter-spacing: 0.08em; }
+.servo svg { display: block; overflow: visible; }
+.servo .horn { transform-origin: 18px 20px; transform-box: view-box; }
+.pcb.powered .servo .horn { animation: servo-sweep 3.2s ease-in-out infinite; }
+@keyframes servo-sweep {
+  0%, 100% { transform: rotate(-60deg); }
+  40%, 50% { transform: rotate(60deg); }
+}
+@media (prefers-reduced-motion: reduce) { .pcb.powered .servo .horn { animation: none; } }
+.soic {
+  width: 34px;
+  height: 24px;
+  border-radius: 2px;
+  background: #111827;
+  color: #cbd5e1;
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15), 0 -5px 0 -2px transparent;
+  border-top: 3px dotted var(--copper);
+  border-bottom: 3px dotted var(--copper);
+}

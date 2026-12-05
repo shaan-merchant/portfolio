@@ -5,6 +5,7 @@ import ContactLinks from '../components/ContactLinks.astro';
 import Skills from '../components/Skills.astro';
 import PcbParts from '../components/PcbParts.astro';
 import Oled from '../components/Oled.astro';
+import PcbServo from '../components/PcbServo.astro';
 import { site } from '../data/site.js';
 import { projects } from '../data/projects.js';
 
@@ -123,8 +124,9 @@ const highlights = [
               <span class="pin gnd" title="Ground. Every good board needs one."><i></i><span>GND</span></span>
             </div>
           </div>
-          <!-- MCU cluster wired to the OLED over I2C, bottom right of the board -->
+          <!-- servo and driver, MCU cluster, OLED on I2C, bottom right of the board -->
           <div class="pcb-module">
+            <PcbServo />
             <PcbParts />
             <svg class="oled-bus" viewBox="0 0 56 180" aria-hidden="true">
               {['VCC', 'SCL', 'SDA', 'GND'].map((n, i) => (

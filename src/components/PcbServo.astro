@@ -1,0 +1,37 @@
+---
+// Motor driver (U2) and a hobby servo (M1) on the Highlights PCB.
+// Sits left of the MCU cluster; its PWM trace runs into U1. The horn sweeps once the board is powered.
+---
+<div class="pcb-servo">
+  <svg class="servo-traces" viewBox="0 0 130 180" aria-hidden="true">
+    <!-- PWM from U1 into the driver -->
+    <path class="cu" d="M130 88H118V106H108" />
+    <!-- servo lead: GND, V+, signal -->
+    <path d="M62 106H74" stroke="#6b3b1f" />
+    <path d="M62 112H74" stroke="#d6453d" />
+    <path d="M62 118H74" stroke="#f0a020" />
+    <text x="91" y="140">U2 DRV</text>
+    <text x="33" y="152">M1 SERVO</text>
+  </svg>
+  <button type="button" class="part servo" style="left:4px;top:92px" data-tip="M1 · Servo. Every robot I build has at least one." aria-label="M1 servo">
+    <span>
+      <svg viewBox="0 0 60 40" width="60" height="40">
+        <rect x="0" y="14" width="6" height="12" rx="1.5" fill="#2b4fb0" />
+        <rect x="52" y="14" width="6" height="12" rx="1.5" fill="#2b4fb0" />
+        <circle cx="3" cy="20" r="1.4" fill="#0a1638" /><circle cx="55" cy="20" r="1.4" fill="#0a1638" />
+        <rect x="5" y="4" width="48" height="32" rx="3" fill="#3463d1" stroke="#1d3f94" />
+        <circle cx="18" cy="20" r="9" fill="#2b4fb0" stroke="#1d3f94" />
+        <g class="horn">
+          <path d="M18 20L18 4" stroke="#f3f4f6" stroke-width="5" stroke-linecap="round" />
+          <path d="M18 20L18 36" stroke="#f3f4f6" stroke-width="5" stroke-linecap="round" />
+          <circle cx="18" cy="20" r="4.5" fill="#f3f4f6" />
+          <circle cx="18" cy="20" r="1.5" fill="#9aa3b5" />
+        </g>
+        <text x="40" y="23" font-size="6" fill="#dbe4ff" text-anchor="middle" font-family="monospace">SG90</text>
+      </svg>
+    </span>
+  </button>
+  <button type="button" class="part drv" style="left:74px;top:100px" data-tip="U2 · Motor driver. Turns logic into motion." aria-label="U2 motor driver">
+    <span class="soic">U2</span>
+  </button>
+</div>
