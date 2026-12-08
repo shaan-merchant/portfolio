@@ -316,7 +316,7 @@ export const projects = [
     title: 'dAIgnose',
     org: 'ML + DL',
     summary: 'Trained and validated five machine learning and deep learning models to detect early indicators of lung cancer and strokes.',
-    card: '/images/daignose-card.jpg',
+    card: '/images/daignose-card.svg',
     timeline: 'Sept 2022 to Jan 2024',
     tags: ['TensorFlow', 'scikit-learn', 'Flask'],
     sections: [

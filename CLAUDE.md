@@ -28,6 +28,7 @@ Generators live in `tools/thumbnails/` and write the SVG to the path given:
 python3 tools/thumbnails/gimbal.py public/images/gimbal-card.svg          # angled 3D view, big disc motors
 python3 tools/thumbnails/drone-payload.py public/images/drone-payload-card.svg  # angled hexacopter, M1 to M6, payload below
 python3 tools/thumbnails/can.py public/images/can-card.svg                # FC chip, GPS, 6 ESCs on CAN_H / CAN_L bus
+python3 tools/thumbnails/daignose.py public/images/daignose-card.svg a   # model accuracy bars (b: features, neural net, risk gauge)
 node tools/thumbnails/render.cjs "$PWD/public/images/can-card.svg" /tmp/can.png  # PNG preview (needs playwright)
 ```
 
