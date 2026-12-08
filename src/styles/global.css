@@ -99,7 +99,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.25; margin: 0; }
   margin-bottom: 20px;
 }
 
-section { padding: 72px 0; }
+section { padding: 48px 0; }
 
 /* Hero */
 .hero {
