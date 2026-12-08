@@ -172,7 +172,8 @@ export const projects = [
     media: [
       { type: 'image', src: '/images/moteus-schematic.jpg', caption: 'KiCad schematic' },
       { type: 'image', src: '/images/moteus-layout.jpg', caption: '4-layer PCB layout' },
-      { type: 'image', src: '/images/moteus-board.jpg', caption: 'Fabricated board with the MR30 power connector and JST sensor headers' },
+      { type: 'image', src: '/images/moteus-board.jpg', caption: 'Fabricated board, top side, with the MR30 power connector and JST sensor headers' },
+      { type: 'image', src: '/images/moteus-board-bottom.jpg', caption: 'Bottom side with the surface-mount components' },
       { type: 'image', src: '/images/moteus-assembled.jpg', caption: 'Assembled board on the ILM motor' },
     ],
   },
