@@ -326,7 +326,7 @@ export const projects = [
       },
       {
         label: 'Prototyping',
-        text: 'Developed and trained multiple machine learning and deep learning models on 50,000+ record clinical datasets, including K-nearest neighbor, support vector machine, decision tree, and a TensorFlow based neural network, to predict lung cancer and stroke risk. Conducted a comparative performance analysis using quantitative evaluation metrics to identify the most effective model.',
+        text: 'Developed and trained multiple machine learning and deep learning models on public clinical datasets, including K-nearest neighbor, support vector machine, decision tree, and a TensorFlow based neural network, to predict lung cancer and stroke risk. Conducted a comparative performance analysis using quantitative evaluation metrics to identify the most effective model.',
       },
       {
         label: 'Result',
