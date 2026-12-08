@@ -60,8 +60,6 @@ const branchParts = [
       </div>
     </section>
 
-    <Skills />
-
     <section id="projects">
       <h2 class="section-title">Projects</h2>
       <p class="filter-status" hidden><span class="label"></span><button type="button">Show all ×</button></p>
@@ -69,6 +67,8 @@ const branchParts = [
         {projects.map((p) => <ProjectCard project={p} />)}
       </div>
     </section>
+
+    <Skills />
 
     <section id="highlights">
       <h2 class="section-title">Highlights</h2>
