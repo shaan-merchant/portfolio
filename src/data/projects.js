@@ -335,8 +335,7 @@ export const projects = [
     ],
     media: [{ type: 'image', src: '/images/daignose-poster.jpg', caption: 'Research poster' }],
     links: [
-      { label: 'Lung Cancer Notebook', href: 'https://colab.research.google.com/drive/1uOsO_R9qx-ysft3MIhcM1ziwbopzJtU0?usp=sharing' },
-      { label: 'Stroke Notebook', href: 'https://colab.research.google.com/drive/1Ipwe60ohc1Jr_CAn6bMYcOvDLgOVsyg5?usp=sharing' },
+      { label: 'GitHub', href: 'https://github.com/shaan-merchant/daignose' },
     ],
   },
   {
