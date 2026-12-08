@@ -31,6 +31,8 @@ python3 tools/thumbnails/can.py public/images/can-card.svg                # FC c
 node tools/thumbnails/render.cjs "$PWD/public/images/can-card.svg" /tmp/can.png  # PNG preview (needs playwright)
 ```
 
+`drone-payload.py` and `gimbal.py` also take an optional frame time `t` in [0,1) as a second argument (props spin, gimbal sways). The card videos `public/videos/drone-payload-card.mp4` and `gimbal-card.mp4` are 60 frames (t = i/60) rendered to PNG and encoded at 30 fps with ffmpeg.
+
 The angled ones use a small 3D projection (`P(x,y,z)` with `YAW`/`PIT`) and draw shapes back to front.
 
 ## Content rules

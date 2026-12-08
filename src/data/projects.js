@@ -39,6 +39,7 @@ export const projects = [
     summary:
       'Raspberry Pi based sensor payload for a drone with a live data GUI and wireless alerts, from systems engineering through field testing. Details under NDA.',
     card: '/images/drone-payload-card.svg',
+    cardVideo: '/videos/drone-payload-card.mp4',
     timeline: 'Fall 2026',
     tags: ['Raspberry Pi', 'I2C', 'Sensor Fusion', 'JavaScript', 'GUI Development', 'Data Logging', 'Fusion 360', 'Field Testing'],
     sections: [
@@ -74,6 +75,7 @@ export const projects = [
     summary:
       'Brushless 3-axis gimbal that stabilizes drone video in flight. NDAA compliant at roughly 60% lower cost than a store-bought gimbal.',
     card: '/images/gimbal-card.svg',
+    cardVideo: '/videos/gimbal-card.mp4',
     timeline: 'Fall 2026 · In development',
     tags: ['Fusion 360', '3D Printing', 'PCB Design', 'MIPI CSI', 'PID Control', 'Python', 'NVIDIA Jetson', 'I2C', 'NDAA Compliance'],
     sections: [

@@ -1,6 +1,8 @@
 import sys, math
 silk='#eef1f8'; cu='#c98a4b'; hole='#0a1638'
-YAW=math.radians(18); PIT=math.radians(32); CX=400; CY=204
+# optional frame time t in [0,1) for the card animation: props spin, the frame bobs gently
+T=float(sys.argv[2]) if len(sys.argv)>2 else 0.0
+YAW=math.radians(18); PIT=math.radians(32); CX=400; CY=204-5*math.sin(2*math.pi*T)
 def P(x,y,z):
     x1=x*math.cos(YAW)+z*math.sin(YAW); z1=-x*math.sin(YAW)+z*math.cos(YAW)
     y2=y*math.cos(PIT)-z1*math.sin(PIT); z2=y*math.sin(PIT)+z1*math.cos(PIT)
@@ -60,8 +62,11 @@ for k in range(6):
     g+=prism((mx,2,mz),12,12,14,32,'#1f3f86','#2a4c97',smooth=True)
     g+=prism((mx,16,mz),5,5,6,24,'#1f3f86','#2a4c97',smooth=True)
     disc=ring((mx,22,mz),PR); g+=path(disc,silk,f'fill-opacity=".09" {st}')
-    b=math.radians(25+47*k); bl=[(mx+PR*.96*math.cos(b),22,mz+PR*.96*math.sin(b)),(mx-PR*.96*math.cos(b),22,mz-PR*.96*math.sin(b))]
-    g+=line(*bl,7,silk,.35)
+    spin=(1 if k%2 else -1)*2*math.pi*5.5*T   # neighbours spin opposite ways; 5.5 turns per loop
+    for lag,op in (((0.35,.12),(0.18,.2),(0,.35)) if T else ((0,.35),)):   # faint trailing copies read as motion blur
+        b=math.radians(25+47*k)+spin-(1 if k%2 else -1)*lag
+        bl=[(mx+PR*.96*math.cos(b),22,mz+PR*.96*math.sin(b)),(mx-PR*.96*math.cos(b),22,mz-PR*.96*math.sin(b))]
+        g+=line(*bl,7,silk,op)
     tx,ty,_=P(mx,30,mz); names={0:6,1:3,2:1,3:5,4:4,5:2}
     g+=f'<text x="{tx:.1f}" y="{ty-8:.1f}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="17" fill="{silk}" stroke="{hole}" stroke-width="4" paint-order="stroke">M{names[k]}</text>'
     groups.append((P(mx,4,mz)[2],g))

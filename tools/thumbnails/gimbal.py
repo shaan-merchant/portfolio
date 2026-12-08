@@ -1,7 +1,9 @@
 import sys, math
 silk='#eef1f8'; cu='#c98a4b'; hole='#0a1638'
 shade={'top':'#1f3f86','front':'#15306c','side':'#112757','dark':'#0a1638'}
-YAW=math.radians(-32); PIT=math.radians(16); SC=1.0; CX=400; CY=244
+# optional frame time t in [0,1) for the card animation: the gimbal sways on its yaw axis
+T=float(sys.argv[2]) if len(sys.argv)>2 else 0.0
+YAW=math.radians(-32+18*math.sin(2*math.pi*T)); PIT=math.radians(16); SC=1.0; CX=400; CY=244
 def P(x,y,z):
     x1=x*math.cos(YAW)+z*math.sin(YAW); z1=-x*math.sin(YAW)+z*math.cos(YAW)
     y2=y*math.cos(PIT)-z1*math.sin(PIT); z2=y*math.sin(PIT)+z1*math.cos(PIT)
