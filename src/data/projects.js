@@ -103,11 +103,7 @@ export const projects = [
       { type: 'video', src: '/videos/auger-field.mp4', poster: '/videos/auger-field.jpg', caption: 'Remotely operating the auger on the rover at the University Rover Challenge in Utah' },
       { type: 'video', src: '/videos/auger-demo.mp4', poster: '/videos/auger-demo.jpg', caption: 'Auger test run' },
       { type: 'image', src: '/images/auger-test.jpg', caption: 'Bench testing the sample collection' },
-      {
-        type: 'embed',
-        src: 'https://docs.google.com/presentation/d/1reDm3vHrUkFBi7VBBymIzAw7wFAnuNQunYwdLdTuwRs/embed?slide=2&start=false',
-        caption: 'Auger SolidWorks exploded view',
-      },
+      { type: 'image', src: '/images/auger-exploded.gif', caption: 'Auger SolidWorks exploded view' },
     ],
   },
   {
