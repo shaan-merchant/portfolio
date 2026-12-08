@@ -145,6 +145,9 @@ export const projects = [
       { type: 'image', src: '/images/webnote-calendar.jpg', caption: 'Weekly calendar view' },
       { type: 'image', src: '/images/webnote-gym.jpg', caption: 'Monthly gym habit tracker' },
     ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/shaan-merchant/webnote' },
+    ],
   },
   {
     slug: 'moteus-n1-interface-pcb',
