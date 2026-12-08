@@ -300,8 +300,10 @@ export const projects = [
       },
     ],
     media: [
-      { type: 'image', src: '/images/ecg-filtered.jpg', caption: 'Filtered ECG on the oscilloscope, heartbeats clear of the noise' },
-      { type: 'image', src: '/images/ecg-noisy.jpg', caption: 'The same signal before filtering, buried in high-frequency noise' },
+      { type: 'pair', items: [
+        { src: '/images/ecg-noisy.jpg', caption: 'Before filtering, buried in high-frequency noise' },
+        { src: '/images/ecg-filtered.jpg', caption: 'After filtering, heartbeats clear of the noise' },
+      ] },
       { type: 'image', src: '/images/ecg-bench.jpg', caption: 'Bench setup: breadboard circuit, waveform generator, and oscilloscope' },
     ],
   },
