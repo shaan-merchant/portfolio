@@ -13,7 +13,7 @@ export const projects = [
     card: '/images/can-card-loop.jpg',
     cardVideo: '/videos/can-card.mp4',
     timeline: 'Fall 2026',
-    tags: ['CAN', 'PCB Design', 'Autodesk Fusion', 'ESCs', 'Telemetry', 'Diagnostics', 'Crimping', 'Soldering', 'Dashboard', 'Agentic AI'],
+    tags: ['CAN', 'PCB Design', 'Autodesk Fusion', 'ESCs', 'Telemetry', 'Diagnostics', 'Crimping', 'Soldering', 'Multimeter', 'Dashboard', 'Agentic AI'],
     sections: [
       {
         label: 'Problem',
@@ -22,6 +22,10 @@ export const projects = [
       {
         label: 'Approach',
         text: 'Configured the CAN protocol on the ESCs, GPS, and sensor payloads to bring them onto a shared bus. Designed a 15-port CAN splitter PCB in Autodesk Fusion to broaden communication across the GPS, motors, and sensors, and built the harnesses through crimping, connector fabrication, and soldering. Developed a dashboard on the live response portal that runs automated agentic aircraft checks from the CAN telemetry.',
+      },
+      {
+        label: 'Testing',
+        text: 'Verified every power and CAN connection with a DMM, confirming the solder joints were sound with no shorts. All checks passed.',
       },
       {
         label: 'Result',
@@ -165,8 +169,8 @@ export const projects = [
         text: 'Assembled and soldered all components onto the PCB. The op-amp operates as a comparator to determine the higher of the two motor thermistor readings, which is then scaled via a voltage divider to match the Moteus input range. An analog multiplexer routes this conditioned temperature signal to the Moteus, while MR30 and XT30 connectors handle 24 V motor power. Additional JST connectors provide regulated 5 V and 8 V PWM-capable outputs for fans and a potentiometer via onboard LDOs.',
       },
       {
-        label: 'Performance',
-        text: 'The PCB outputs PWM, power, and motor phase signals. The rest of the components are currently being tested.',
+        label: 'Testing',
+        text: 'Tested the assembled board with an oscilloscope and DMM, checking the power rails, PWM outputs, and motor phase signals. Testing was successful, and the board works as designed.',
       },
     ],
     media: [
