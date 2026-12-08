@@ -6,6 +6,7 @@ const { project } = Astro.props;
     {project.cardVideo
       ? <video src={project.cardVideo} poster={project.card} autoplay muted loop playsinline preload="metadata" aria-label={project.title}></video>
       : <img src={project.card} alt={project.title} loading="lazy" />}
+    {project.stat && <span class:list={["stat-tag", { "clear-hole": project.card.endsWith(".svg") }]}>{project.stat}</span>}
   </div>
   <span class="org">{project.org}{project.nda && <span class="nda-badge">NDA</span>}</span>
   <h3>{project.title}</h3>

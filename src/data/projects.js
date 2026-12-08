@@ -4,6 +4,7 @@
 export const projects = [
   {
     slug: 'can-integration',
+    stat: '15 PORT CAN PCB',
     title: 'CAN Integration',
     org: 'Iwa Robotics',
     nda: true,
@@ -36,6 +37,7 @@ export const projects = [
   },
   {
     slug: 'moteus-n1-interface-pcb',
+    stat: '4 LAYER · 24 V',
     title: 'Moteus N1 Interface PCB',
     org: 'NURover',
     summary:
@@ -73,6 +75,7 @@ export const projects = [
   },
   {
     slug: 'martian-soil-drill',
+    stat: '3RD PLACE @ URC',
     title: 'Martian Soil Drill',
     org: 'NURover',
     summary:
@@ -188,6 +191,7 @@ export const projects = [
   },
   {
     slug: 'drone-gimbal',
+    stat: '60% LOWER COST',
     title: '3-Axis Drone Gimbal',
     org: 'Iwa Robotics',
     nda: true,
@@ -224,6 +228,7 @@ export const projects = [
   },
   {
     slug: 'hexapod',
+    stat: '18 SERVOS',
     mediaSide: true,
     title: 'Hexapod Spyder Robot',
     org: 'Embedded Systems',
@@ -252,6 +257,7 @@ export const projects = [
   },
   {
     slug: 'frc',
+    stat: '5 MECHANISMS',
     title: 'FIRST Robotics Competition',
     org: 'FRC Team 2638',
     summary: 'Led mechanical, electrical, and software integration for 5 mechanisms as Team Build and Design Lead.',
@@ -279,6 +285,7 @@ export const projects = [
   },
   {
     slug: 'ecg-sensor',
+    stat: '14 BIT A/D',
     title: 'ECG Sensor Circuit',
     org: 'Circuits & Signals',
     summary: 'Built an ECG front end on a breadboard, with an instrumentation amplifier, active high-pass and low-pass filters, and A/D conversion into MATLAB.',
@@ -313,6 +320,7 @@ export const projects = [
   },
   {
     slug: 'daignose',
+    stat: '$1,750 IN GRANTS',
     title: 'dAIgnose',
     org: 'ML + DL',
     summary: 'Trained and validated five machine learning and deep learning models to detect early indicators of lung cancer and strokes.',
