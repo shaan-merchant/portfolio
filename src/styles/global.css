@@ -234,6 +234,10 @@ section { padding: 40px 0; }
   background: var(--card);
 }
 .media iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+/* two photos side by side, e.g. top and bottom of a board */
+.media-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 880px; margin: 0 auto; width: 100%; }
+.media-pair img { width: 100%; height: auto; max-height: none; }
+@media (max-width: 600px) { .media-pair { grid-template-columns: 1fr; } }
 .media figcaption { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
 
 /* Timeline drawn as a PCB: navy solder mask, copper trace, vias, silkscreen */

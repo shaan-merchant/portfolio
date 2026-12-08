@@ -45,7 +45,16 @@ const { project } = Astro.props;
 
     {project.media.length > 0 && (
       <div class="media">
-        {project.media.map((m) => (
+        {project.media.map((m) => m.type === 'pair' ? (
+          <div class="media-pair">
+            {m.items.map((i) => (
+              <figure>
+                <img src={i.src} alt={i.caption} loading="lazy" />
+                {i.caption && <figcaption>{i.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        ) : (
           <figure>
             {m.type === 'image' && <img src={m.src} alt={m.caption} loading="lazy" />}
             {m.type === 'video' && <video src={m.src} poster={m.poster} controls muted playsinline preload="none" />}
