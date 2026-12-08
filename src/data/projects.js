@@ -10,7 +10,8 @@ export const projects = [
     ndaNote: 'Parts of this project are under NDA, so specifics beyond this overview aren’t shared. Happy to discuss what I can in an interview.',
     summary:
       'Brought ESCs, GPS, and sensor payloads onto CAN and designed a 15-port CAN splitter PCB, enabling motor health monitoring, RPM telemetry, diagnostics, and automated agentic aircraft checks.',
-    card: '/images/can-card-drone.jpg',
+    card: '/images/can-card-loop.jpg',
+    cardVideo: '/videos/can-card.mp4',
     timeline: 'Fall 2026',
     tags: ['CAN', 'PCB Design', 'Autodesk Fusion', 'ESCs', 'Telemetry', 'Diagnostics', 'Crimping', 'Soldering', 'Dashboard', 'Agentic AI'],
     sections: [
