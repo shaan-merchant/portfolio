@@ -105,8 +105,8 @@ export const projects = [
     org: 'Personal Project',
     summary:
       'Spider-Man inspired ESP32-S3 e-paper desk assistant that shows my calendar, Notion to-dos, Spotify album art, and gym and reading habits, with a hold to talk voice agent powered by the Claude API.',
-    card: '/images/webnote-card.jpg',
-    cardVideo: '/videos/webnote-card.mp4',
+    card: '/images/webnote-card-wide.jpg',
+    cardVideo: '/videos/webnote-card-wide.mp4',
     timeline: 'Dec 2026 · In development',
     tags: ['ESP32-S3', 'C++', 'E-Paper', 'I2S Audio', 'Deep Sleep', 'Python', 'Claude API', 'Agentic AI', 'Whisper', 'Piper TTS', 'Notion API', 'Spotify API', 'Claude Code'],
     sections: [
