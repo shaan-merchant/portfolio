@@ -80,7 +80,7 @@ export const projects = [
     card: '/images/auger-card-field.jpg',
     cardVideo: '/videos/auger-card-field.mp4',
     timeline: 'Jan to Mar 2025',
-    tags: ['SolidWorks', '3D Printing', 'CNC', 'Rapid Prototyping', 'Mechanical Design', 'STM32', 'Sensor Integration'],
+    tags: ['SolidWorks', '3D Printing', 'CNC', 'Rapid Prototyping', 'Mechanical Design', 'STM32', 'Sensor Integration', 'Field Testing'],
     sections: [
       {
         label: 'Problem',
