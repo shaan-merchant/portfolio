@@ -268,6 +268,38 @@ export const projects = [
     ],
   },
   {
+    slug: 'ecg-sensor',
+    title: 'ECG Sensor Circuit',
+    org: 'Circuits & Signals',
+    summary: 'Built an ECG front end on a breadboard, with an instrumentation amplifier, active high-pass and low-pass filters, and A/D conversion into MATLAB.',
+    card: '/images/ecg-card.jpg',
+    timeline: 'Fall 2025',
+    tags: ['Oscilloscope', 'Analog Filtering', 'Op Amps', 'Instrumentation Amplifier', 'A/D Conversion', 'MATLAB', 'Breadboarding'],
+    sections: [
+      {
+        label: 'Problem',
+        text: 'The raw output of the AD627 instrumentation amplifier buried the heartbeat under high-frequency noise, DC offsets from the electrode contacts, and 60 Hz interference from power lines. The goal was a clean ECG scaled to fill the ±1.5 V supply rails without saturating, ready for a 14-bit A/D.',
+      },
+      {
+        label: 'Design',
+        text: 'Designed an active first-order high-pass filter on an LT1490 op amp to strip the DC component, followed by low-pass filtering to remove high-frequency noise before sampling and prevent aliasing. Spread the gain across the filter stages so the DC offset could not saturate the first stage, and twisted the electrode leads to cut magnetic pickup.',
+      },
+      {
+        label: 'Testing',
+        text: 'Validated each filter with a Keysight waveform generator and oscilloscope, sweeping sine inputs through the passband, corner, and stopband to measure the cutoff frequencies against the design. Then placed BIOPAC electrodes on the forearms and tuned the gain resistors until the ECG filled the rails.',
+      },
+      {
+        label: 'Result',
+        text: 'Acquired 10-second ECG traces in MATLAB through an NI USB-6001 at different heart rates, and plotted them in volts both at the A/D and referred back to the electrodes.',
+      },
+    ],
+    media: [
+      { type: 'image', src: '/images/ecg-filtered.jpg', caption: 'Filtered ECG on the oscilloscope, heartbeats clear of the noise' },
+      { type: 'image', src: '/images/ecg-noisy.jpg', caption: 'The same signal before filtering, buried in high-frequency noise' },
+      { type: 'image', src: '/images/ecg-bench.jpg', caption: 'Bench setup: breadboard circuit, waveform generator, and oscilloscope' },
+    ],
+  },
+  {
     slug: 'daignose',
     title: 'dAIgnose',
     org: 'ML + DL',
