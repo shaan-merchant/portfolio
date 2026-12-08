@@ -219,23 +219,23 @@ export const projects = [
     mediaSide: true,
     title: 'Hexapod Spyder Robot',
     org: 'Embedded Systems',
-    summary: 'Coded and deployed FPGA and C++ firmware onto a hexapod robot for control and movement.',
+    summary: 'Coded and deployed FPGA and C++ firmware onto a hexapod robot, driving 18 servo motors for control and movement.',
     card: '/images/hexapod-card-walk.jpg',
     cardVideo: '/videos/hexapod-card.mp4',
     timeline: 'May to June 2025',
-    tags: ['FPGA', 'C++', 'Embedded Linux', 'Servo Control', 'Quartus'],
+    tags: ['FPGA', 'C++', 'Embedded Linux', 'Servo Control', 'Quartus', 'Sensor Integration'],
     sections: [
       {
         label: 'Problem',
-        text: 'Develop and deploy firmware onto the DE1-SoC board for the hexapod robot. Utilize servo motors to implement forward, back, left, right, and initialization functionalities.',
+        text: 'Develop and deploy firmware onto the DE1-SoC board for the hexapod robot. Drive its 18 servo motors to implement forward, back, left, right, and initialization functionalities.',
       },
       {
         label: 'Prototyping',
-        text: 'Designed and implemented a memory-mapped FPGA servo control circuit on the DE1-SoC FPGA platform. Leveraged the on-board processor to develop an object-oriented C++ control architecture running on embedded Linux. Validated motion performance by testing and analyzing multiple servo positions to determine optimal movement profiles.',
+        text: 'Designed and implemented a memory-mapped FPGA servo control circuit on the DE1-SoC FPGA platform. Leveraged the on-board processor to develop an object-oriented C++ control architecture running on embedded Linux. Integrated an obstacle avoidance sensor for basic perception mapping, and validated motion performance by testing multiple servo positions to tune optimal movement profiles.',
       },
       {
         label: 'Result',
-        text: 'Successfully implemented and validated multiple servo movement functions. Later selected as a teaching assistant, instructing 90+ students in FPGA circuit design and embedded systems development.',
+        text: 'Successfully implemented and validated multiple servo movement functions. Later selected as a teaching assistant, instructing 90+ students in FPGA circuit design and embedded systems development, and authored 10 original lab assignments on PWM motor control and sensor integration that were adopted into the course curriculum.',
       },
     ],
     media: [
@@ -336,7 +336,7 @@ export const projects = [
     summary: 'Autonomous system that detects plant diseases and texts farmers the crop location and treatment options.',
     card: '/images/plant-guardian-card.jpg',
     timeline: 'Sept 2023 to Aug 2024',
-    tags: ['CNN', 'Jetson Nano', 'YOLOv8'],
+    tags: ['CNN', 'Jetson Nano', 'YOLO'],
     sections: [
       {
         label: 'Problem',
