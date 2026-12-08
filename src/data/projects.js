@@ -216,7 +216,7 @@ export const projects = [
     ],
     media: [
       { type: 'image', src: '/images/auger-drawing.png', caption: 'SolidWorks drawing: top, front, side and expanded views' },
-      { type: 'video', src: '/videos/auger-field.mp4', poster: '/videos/auger-field.jpg', caption: 'Auger in field use on the rover' },
+      { type: 'video', src: '/videos/auger-field.mp4', poster: '/videos/auger-field.jpg', caption: 'Remotely operating the auger on the rover at the University Rover Challenge in Utah' },
       { type: 'video', src: '/videos/auger-demo.mp4', poster: '/videos/auger-demo.jpg', caption: 'Auger test run' },
       { type: 'image', src: '/images/auger-test.jpg', caption: 'Bench testing the sample collection' },
       {
