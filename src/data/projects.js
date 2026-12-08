@@ -7,7 +7,7 @@ export const projects = [
     title: 'CAN Integration',
     org: 'Iwa Robotics',
     nda: true,
-    ndaNote: 'Parts of this project are under NDA, so no photos or specifics beyond this overview are shared. Happy to discuss what I can in an interview.',
+    ndaNote: 'Parts of this project are under NDA, so specifics beyond this overview aren’t shared. Happy to discuss what I can in an interview.',
     summary:
       'Brought ESCs, GPS, and sensor payloads onto CAN and designed a 15-port CAN splitter PCB, enabling motor health monitoring, RPM telemetry, diagnostics, and automated agentic aircraft checks.',
     card: '/images/can-card-drone.jpg',
